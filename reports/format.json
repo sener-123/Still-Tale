@@ -1,0 +1,254 @@
+{
+  "StillFrame F.epcb2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"8d709e2e8c06ec25\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "8d709e2e8c06ec25",
+        "docIndex": 112,
+        "docUuid": "4197183d59e63e6c",
+        "docType": "PCB",
+        "recordIndex": 2488,
+        "fileLine": 2489,
+        "offset": 860524,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "01 Core.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 23,
+        "docUuid": "900ed1b590987860",
+        "docType": "SCH_PAGE",
+        "recordIndex": 734,
+        "fileLine": 735,
+        "offset": 274514,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "02 Power.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 24,
+        "docUuid": "0bf8e2ed868abf50",
+        "docType": "SCH_PAGE",
+        "recordIndex": 264,
+        "fileLine": 265,
+        "offset": 86136,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "03 Interfaces.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 20,
+        "docUuid": "99f981f53fbd2dba",
+        "docType": "SCH_PAGE",
+        "recordIndex": 326,
+        "fileLine": 327,
+        "offset": 106473,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "04 Display.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 15,
+        "docUuid": "48bbb3309ffca191",
+        "docType": "SCH_PAGE",
+        "recordIndex": 429,
+        "fileLine": 430,
+        "offset": 156084,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "05 Controls.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 31,
+        "docUuid": "e0ae4c56b12f7d01",
+        "docType": "SCH_PAGE",
+        "recordIndex": 525,
+        "fileLine": 526,
+        "offset": 159711,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "06 Audio.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 23,
+        "docUuid": "632696d698c27e77",
+        "docType": "SCH_PAGE",
+        "recordIndex": 319,
+        "fileLine": 320,
+        "offset": 103511,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "07 Input.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"f503edecd1236368\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "f503edecd1236368",
+        "docIndex": 34,
+        "docUuid": "d1894997eaafe455",
+        "docType": "SCH_PAGE",
+        "recordIndex": 602,
+        "fileLine": 603,
+        "offset": 192819,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "StillFrame.ecfg": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"8d709e2e8c06ec25\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "8d709e2e8c06ec25",
+        "docIndex": 0,
+        "docUuid": "f503edecd1236368",
+        "docType": "SCH",
+        "recordIndex": 1,
+        "fileLine": 2,
+        "offset": 178,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "components": 134,
+  "pins": 467,
+  "NC": 26,
+  "nets": 98,
+  "electrical_pads": 467,
+  "pad_differences": 0,
+  "netlist_differences": [],
+  "track_segments": 0,
+  "vias": 0,
+  "pours": 0,
+  "fills": 0,
+  "pcb_unrouted_pads": 441,
+  "sch_warnings": 0,
+  "ic_usd": 8.1307,
+  "mechanical": {
+    "mounting_holes": 4,
+    "tf_alignment_holes": 2,
+    "tf_overhang_mm": 0.2,
+    "usb_alignment_holes": 2,
+    "usb_shield_slots": 4,
+    "hole_head_5_5mm_gap": 3.95,
+    "usb_overhang_mm": 0.82,
+    "closest_nominal_envelopes_mm": [
+      0.5006,
+      "C1",
+      "R62"
+    ],
+    "fpc_exit_zones_clear": true
+  }
+}

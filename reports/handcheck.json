@@ -1,0 +1,78 @@
+{
+  "passive_footprints": {
+    "C0805": 13,
+    "C0603": 45,
+    "C1206": 1,
+    "R0603": 42
+  },
+  "passives_0603": 87,
+  "lots_0603": 22,
+  "passive_pads_checked": 174,
+  "min_envelope_gap_mm": [
+    0.50062,
+    "C1",
+    "R62"
+  ],
+  "reference": "Nominal area of component body and pads, excluding lettering and solder tolerances.",
+  "decoupling_to_nearest_soc_supply_mm": {
+    "C11": [
+      1.92,
+      "U1.5"
+    ],
+    "C12": [
+      1.73318,
+      "U1.20"
+    ],
+    "C13": [
+      1.69415,
+      "U1.50"
+    ],
+    "C14": [
+      2.29214,
+      "U1.67"
+    ],
+    "C15": [
+      1.8341,
+      "U1.73"
+    ],
+    "C16": [
+      1.53831,
+      "U1.22"
+    ],
+    "C17": [
+      1.73318,
+      "U1.35"
+    ],
+    "C18": [
+      2.32946,
+      "U1.71"
+    ],
+    "C19": [
+      2.29214,
+      "U1.30"
+    ],
+    "C20": [
+      1.55045,
+      "U1.30"
+    ],
+    "C21": [
+      1.56649,
+      "U1.34"
+    ],
+    "C22": [
+      2.44416,
+      "U1.36"
+    ],
+    "C23": [
+      2.01343,
+      "U1.80"
+    ]
+  },
+  "r73": {
+    "source": "eda.lib_Device.getByLcscIds",
+    "code": "C482861",
+    "manufacturer_part": "RC0603FR-074R53L",
+    "power_mW": 100,
+    "tolerance_percent": 1
+  }
+}

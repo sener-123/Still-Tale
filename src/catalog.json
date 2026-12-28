@@ -1,0 +1,794 @@
+{
+ "C2879851": {
+  "Manufacturer": "Allwinner(全志)",
+  "Manufacturer Part": "F1C200S",
+  "Supplier": "LCSC",
+  "Supplier Part": "C2879851",
+  "LCSC Part Name": "Allwinner F1C200S",
+  "Supplier Footprint": "QFN-88-EP(10x10)",
+  "Datasheet": "https://item.szlcsc.com/datasheet/F1C200S/3089073.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U1"
+  ]
+ },
+ "C79313": {
+  "Manufacturer": "Silergy(矽力杰)",
+  "Manufacturer Part": "SY8088AAC",
+  "Supplier": "LCSC",
+  "Supplier Part": "C79313",
+  "LCSC Part Name": "降压型 1A 2.5V~5.5V",
+  "Supplier Footprint": "SOT-23-5",
+  "Datasheet": "https://item.szlcsc.com/datasheet/SY8088AAC/80451.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U2",
+   "U3"
+  ]
+ },
+ "C43389": {
+  "Manufacturer": "Sunlord(顺络)",
+  "Manufacturer Part": "SWPA3015S2R2MT",
+  "Supplier": "LCSC",
+  "Supplier Part": "C43389",
+  "LCSC Part Name": "2.2uH ±20%",
+  "Supplier Footprint": "SMD",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20231024/317626D2AA2F8AB4113C1875E432E6E1.pdf",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "L1",
+   "L2"
+  ],
+  "Value": "2.2uH"
+ },
+ "C25803": {
+  "Value": "100kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF1003T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C25803",
+  "LCSC Part Name": "厚膜电阻 100kΩ ±1% 100mW",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R1",
+   "R68",
+   "R72"
+  ]
+ },
+ "C25808": {
+  "Value": "120kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF1203T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C25808",
+  "LCSC Part Name": "厚膜电阻 120kΩ ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1203T5E/26551.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R2"
+  ]
+ },
+ "C17024": {
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL21A106KPFNNNE",
+  "Supplier": "LCSC",
+  "Supplier Part": "C17024",
+  "LCSC Part Name": "10uF ±10% 10V",
+  "Supplier Footprint": "0805",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL21A106KPFNNNE/17708.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "C1",
+   "C4",
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C34",
+   "C37",
+   "C38",
+   "C67"
+  ],
+  "Value": "10uF"
+ },
+ "C307529": {
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL21A226MPCLRNC",
+  "Supplier": "LCSC",
+  "Supplier Part": "C307529",
+  "LCSC Part Name": "22uF ±20% 10V",
+  "Supplier Footprint": "0805",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL21A226MPCLRNC/291203.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "C2",
+   "C5",
+   "C52"
+  ],
+  "Value": "22uF"
+ },
+ "C91701": {
+  "Value": "22pF",
+  "Manufacturer": "FH(风华)",
+  "Manufacturer Part": "0603CG220J500NT",
+  "Supplier": "LCSC",
+  "Supplier Part": "C91701",
+  "LCSC Part Name": "22pF ±5% 50V",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603CG220J500NT/92890.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "C3",
+   "C6",
+   "C51"
+  ]
+ },
+ "C194395": {
+  "Manufacturer": "MICRONE(南京微盟)",
+  "Manufacturer Part": "ME6211C25M5G-N",
+  "Supplier": "LCSC",
+  "Supplier Part": "C194395",
+  "LCSC Part Name": "2.5V 400mA 6V",
+  "Supplier Footprint": "SOT-23-5",
+  "Datasheet": "https://item.szlcsc.com/datasheet/ME6211C25M5G-N/235633.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U4"
+  ]
+ },
+ "C1592": {
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL10A105KO8NNNC",
+  "Supplier": "LCSC",
+  "Supplier Part": "C1592",
+  "LCSC Part Name": "1uF ±10% 16V",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL10A105KO8NNNC/1944.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "C7",
+   "C9",
+   "C28",
+   "C42",
+   "C63",
+   "C64",
+   "C65"
+  ],
+  "Value": "1uF"
+ },
+ "C1705": {
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL10A475KP8NNNC",
+  "Supplier": "LCSC",
+  "Supplier Part": "C1705",
+  "LCSC Part Name": "4.7uF ±10% 10V",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL10A475KP8NNNC/2057.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "C8",
+   "C10",
+   "C29",
+   "C32",
+   "C33",
+   "C40",
+   "C70"
+  ],
+  "Value": "4.7uF"
+ },
+ "C53099": {
+  "Manufacturer": "MICRONE(南京微盟)",
+  "Manufacturer Part": "ME6211C28M5G-N",
+  "Supplier": "LCSC",
+  "Supplier Part": "C53099",
+  "LCSC Part Name": "2.8V 450mA 6V",
+  "Supplier Footprint": "SOT-23-5",
+  "Datasheet": "https://item.szlcsc.com/datasheet/ME6211C28M5G-N/54115.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U5"
+  ]
+ },
+ "C14663": {
+  "Value": "100nF",
+  "Manufacturer": "YAGEO(国巨)",
+  "Manufacturer Part": "CC0603KRX7R9BB104",
+  "Supplier": "LCSC",
+  "Supplier Part": "C14663",
+  "LCSC Part Name": "100nF ±10% 50V",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C23",
+   "C30",
+   "C31",
+   "C39",
+   "C41",
+   "C43",
+   "C50",
+   "C53",
+   "C60",
+   "C61",
+   "C62",
+   "C66",
+   "C73"
+  ]
+ },
+ "C25811": {
+  "Value": "200kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF2003T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C25811",
+  "LCSC Part Name": "200kΩ ±1% 100mW 厚膜电阻",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R5"
+  ]
+ },
+ "C22975": {
+  "Value": "2kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF2001T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C22975",
+  "LCSC Part Name": "厚膜电阻 2kΩ ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF2001T5E/23702.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R6",
+   "R7"
+  ]
+ },
+ "C70590": {
+  "Manufacturer": "YXC(扬兴晶振)",
+  "Manufacturer Part": "X322524MOB4SI",
+  "Supplier": "LCSC",
+  "Supplier Part": "C70590",
+  "LCSC Part Name": "YSX321SL 24MHZ 4P 3225 12PF ±10PPM -40~85℃ (±20PPM)",
+  "Supplier Footprint": "SMD3225-4P",
+  "Datasheet": "https://item.szlcsc.com/datasheet/X322524MOB4SI/71688.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "Y1"
+  ],
+  "Value": "24MHz"
+ },
+ "C92671": {
+  "Value": "18pF",
+  "Manufacturer": "FH(风华)",
+  "Manufacturer Part": "0603CG180J500NT",
+  "Supplier": "LCSC",
+  "Supplier Part": "C92671",
+  "LCSC Part Name": "18pF ±5% 50V",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603CG180J500NT/93864.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "C35",
+   "C36"
+  ]
+ },
+ "C25804": {
+  "Value": "10kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF1002T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C25804",
+  "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R8",
+   "R20",
+   "R21",
+   "R50",
+   "R51",
+   "R52",
+   "R53",
+   "R67",
+   "R74",
+   "R75"
+  ]
+ },
+ "C23197": {
+  "Value": "51Ω",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF510JT5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C23197",
+  "LCSC Part Name": "厚膜电阻 51Ω ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF510JT5E/23924.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R9"
+  ]
+ },
+ "C455280": {
+  "Manufacturer": "XUNPU(讯普)",
+  "Manufacturer Part": "TS-1088R-02026",
+  "Supplier": "LCSC",
+  "Supplier Part": "C455280",
+  "LCSC Part Name": "3.9*2.93*2mm 立贴 轻触开关",
+  "Supplier Footprint": "SMD,4x3mm",
+  "Datasheet": "https://item.szlcsc.com/datasheet/TS-1088R-02026/457635.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "SW1",
+   "SW2",
+   "SW3",
+   "SW4",
+   "SW5"
+  ]
+ },
+ "C22383473": {
+  "Manufacturer": "SHOU HAN(首韩)",
+  "Manufacturer Part": "SH-TF-01A",
+  "Supplier": "LCSC",
+  "Supplier Part": "C22383473",
+  "LCSC Part Name": "自弹式 MicroSD卡(TF卡) 卡座",
+  "Supplier Footprint": "SMD",
+  "Datasheet": "https://item.szlcsc.com/datasheet/SH-TF-01A/23926537.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J2"
+  ]
+ },
+ "C23345": {
+  "Value": "22Ω",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF220JT5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C23345",
+  "LCSC Part Name": "22Ω ±1% 100mW 厚膜电阻",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R10",
+   "R19",
+   "R60",
+   "R61",
+   "R62"
+  ]
+ },
+ "C25819": {
+  "Value": "47kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF4702T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C25819",
+  "LCSC Part Name": "厚膜电阻 47kΩ ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF4702T5E/26562.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R11",
+   "R12",
+   "R13",
+   "R14",
+   "R15",
+   "R64",
+   "R65",
+   "R66"
+  ]
+ },
+ "C124376": {
+  "Manufacturer": "Ckmtw(灿科盟)",
+  "Manufacturer Part": "B-2100S03P-A110",
+  "Supplier": "LCSC",
+  "Supplier Part": "C124376",
+  "LCSC Part Name": "1x3P 间距:2.54mm 方针 直插",
+  "Supplier Footprint": "插件,P=2.54mm",
+  "Datasheet": "https://item.szlcsc.com/datasheet/B-2100S03P-A110/125651.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J3"
+  ]
+ },
+ "C4190": {
+  "Value": "2.2kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF2201T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C4190",
+  "LCSC Part Name": "厚膜电阻 2.2kΩ ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF2201T5E/4597.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R16",
+   "R17"
+  ]
+ },
+ "C21190": {
+  "Value": "1kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF1001T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C21190",
+  "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R18",
+   "R54"
+  ]
+ },
+ "C12624": {
+  "Manufacturer": "KENTO",
+  "Manufacturer Part": "KT-0603G",
+  "Supplier": "LCSC",
+  "Supplier Part": "C12624",
+  "LCSC Part Name": "0603 翠绿 高亮",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603G/13258.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "D1"
+  ]
+ },
+ "C7440": {
+  "Manufacturer": "NXP(恩智浦)",
+  "Manufacturer Part": "PCF8563T/5,518",
+  "Supplier": "LCSC",
+  "Supplier Part": "C7440",
+  "LCSC Part Name": "MSL=2 实时时钟/日历",
+  "Supplier Footprint": "SO-8",
+  "Datasheet": "https://www.nxp.com.cn/docs/zh/data-sheet/PCF8563.pdf",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U6"
+  ]
+ },
+ "C7294751": {
+  "Manufacturer": "HUAXIN(华昕)",
+  "Manufacturer Part": "DF2032K76812001",
+  "Supplier": "LCSC",
+  "Supplier Part": "C7294751",
+  "LCSC Part Name": "32.768kHz ±20ppm 12.5pF",
+  "Supplier Footprint": "SMD3215-2P",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230621/65B4E44CEC9FC4E2CAB0C2FAC7F63C7F.pdf",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "Y2"
+  ],
+  "Value": "32.768kHz"
+ },
+ "C964723": {
+  "Manufacturer": "MYOUNG(美阳)",
+  "Manufacturer Part": "BS-12-B3AA003",
+  "Supplier": "LCSC",
+  "Supplier Part": "C964723",
+  "LCSC Part Name": "MYOUNG(美阳)电池底座BS-1220-2 PPS SMT卧式自动化生产贴片电池底座 符合SMT回流焊工艺标准 符合SMT回流焊工艺标准 适装CR/ML/LIR1220电池",
+  "Supplier Footprint": "-",
+  "Datasheet": "https://item.szlcsc.com/datasheet/BS-12-B3AA003/1049689.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "BT1"
+  ]
+ },
+ "C181110": {
+  "Manufacturer": "HKT(合科泰)",
+  "Manufacturer Part": "BAV70",
+  "Supplier": "LCSC",
+  "Supplier Part": "C181110",
+  "LCSC Part Name": "70V 200mA",
+  "Supplier Footprint": "SOT-23",
+  "Datasheet": "https://item.szlcsc.com/datasheet/BAV70/192507.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "D5"
+  ]
+ },
+ "C124378": {
+  "Manufacturer": "Ckmtw(灿科盟)",
+  "Manufacturer Part": "B-2100S04P-A110",
+  "Supplier": "LCSC",
+  "Supplier Part": "C124378",
+  "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+  "Supplier Footprint": "插件,P=2.54mm",
+  "Datasheet": "https://item.szlcsc.com/datasheet/B-2100S04P-A110/125653.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J6"
+  ]
+ },
+ "C21189": {
+  "Value": "0Ω",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF0000T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C21189",
+  "LCSC Part Name": "厚膜电阻 0Ω ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF0000T5E/21903.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R63"
+  ]
+ },
+ "C22775": {
+  "Value": "100Ω",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF1000T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C22775",
+  "LCSC Part Name": "100Ω ±1% 100mW 厚膜电阻",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R69"
+  ]
+ },
+ "C20917": {
+  "Manufacturer": "AOS",
+  "Manufacturer Part": "AO3400A",
+  "Supplier": "LCSC",
+  "Supplier Part": "C20917",
+  "LCSC Part Name": "N沟道 耐压:30V",
+  "Supplier Footprint": "SOT-23",
+  "Datasheet": "https://item.szlcsc.com/datasheet/AO3400A/21629.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "Q7"
+  ]
+ },
+ "C329448": {
+  "Manufacturer": "IDCHIP(英锐芯)",
+  "Manufacturer Part": "8002A",
+  "Supplier": "LCSC",
+  "Supplier Part": "C329448",
+  "LCSC Part Name": "8002A",
+  "Supplier Footprint": "SOP-8",
+  "Datasheet": "https://item.szlcsc.com/datasheet/8002A/309702.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U7"
+  ]
+ },
+ "C160402": {
+  "Manufacturer": "JST",
+  "Manufacturer Part": "SM02B-SRSS-TB(LF)(SN)",
+  "Supplier": "LCSC",
+  "Supplier Part": "C160402",
+  "LCSC Part Name": "1x2P 间距:1mm 卧贴 系列:SH",
+  "Supplier Footprint": "SMD,P=1mm,卧贴",
+  "Datasheet": "https://item.szlcsc.com/datasheet/SM02B-SRSS-TB(LF)(SN)/171782.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J7"
+  ]
+ },
+ "C165948": {
+  "Manufacturer": "韩国韩荣",
+  "Manufacturer Part": "TYPE-C-31-M-12",
+  "Supplier": "LCSC",
+  "Supplier Part": "C165948",
+  "LCSC Part Name": "Type-C 母 卧贴",
+  "Supplier Footprint": "SMD",
+  "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J1"
+  ]
+ },
+ "C6165195": {
+  "Manufacturer": "BORN(伯恩半导体)",
+  "Manufacturer Part": "SMD1206-200/06N",
+  "Supplier": "LCSC",
+  "Supplier Part": "C6165195",
+  "LCSC Part Name": "SMD1206-200/06",
+  "Supplier Footprint": "1206",
+  "Datasheet": "https://item.szlcsc.com/datasheet/SMD1206-200%252F06N/7109438.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "F1"
+  ]
+ },
+ "C23186": {
+  "Value": "5.1kΩ",
+  "Manufacturer": "UNI-ROYAL(厚声)",
+  "Manufacturer Part": "0603WAF5101T5E",
+  "Supplier": "LCSC",
+  "Supplier Part": "C23186",
+  "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "R70",
+   "R71"
+  ]
+ },
+ "C2827654": {
+  "Manufacturer": "TECH PUBLIC(台舟)",
+  "Manufacturer Part": "USBLC6-2SC6",
+  "Supplier": "LCSC",
+  "Supplier Part": "C2827654",
+  "LCSC Part Name": "单向ESD 5V截止 峰值脉冲电流：6A",
+  "Supplier Footprint": "SOT-23-6",
+  "Datasheet": "https://item.szlcsc.com/datasheet/USBLC6-2SC6/2973336.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "D9"
+  ]
+ },
+ "C58756": {
+  "Manufacturer": "TI(德州仪器)",
+  "Manufacturer Part": "TPS61165DBVR",
+  "Supplier": "LCSC",
+  "Supplier Part": "C58756",
+  "LCSC Part Name": "高亮度白光LED驱动器",
+  "Supplier Footprint": "SOT-23-6",
+  "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/tps61165.pdf",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "U8"
+  ]
+ },
+ "C38117": {
+  "Manufacturer": "Sunlord(顺络)",
+  "Manufacturer Part": "SWPA4030S100MT",
+  "Supplier": "LCSC",
+  "Supplier Part": "C38117",
+  "LCSC Part Name": "10uH ±20% 2.4A",
+  "Supplier Footprint": "SMD,4x4mm",
+  "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20231024/317626D2AA2F8AB4113C1875E432E6E1.pdf",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "L3"
+  ],
+  "Value": "10uH"
+ },
+ "C408259": {
+  "Manufacturer": "Slkor(萨科微)",
+  "Manufacturer Part": "SS16",
+  "Supplier": "LCSC",
+  "Supplier Part": "C408259",
+  "LCSC Part Name": "电压:60V 电流:1A",
+  "Supplier Footprint": "SMA(DO-214AC)",
+  "Datasheet": "https://item.szlcsc.com/datasheet/SS16/397209.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "D10"
+  ]
+ },
+ "C21120": {
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL10B224KA8NNNC",
+  "Supplier": "LCSC",
+  "Supplier Part": "C21120",
+  "LCSC Part Name": "220nF ±10% 25V",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL10B224KA8NNNC/21832.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "C71"
+  ],
+  "Value": "220nF"
+ },
+ "C50254": {
+  "Manufacturer": "SAMSUNG(三星)",
+  "Manufacturer Part": "CL31B225KBHNNNE",
+  "Supplier": "LCSC",
+  "Supplier Part": "C50254",
+  "LCSC Part Name": "2.2uF ±10% 50V",
+  "Supplier Footprint": "1206",
+  "Datasheet": "https://item.szlcsc.com/datasheet/CL31B225KBHNNNE/51263.html",
+  "JLCPCB Part Class": "Basic Part",
+  "refs": [
+   "C72"
+  ],
+  "Value": "2.2uF"
+ },
+ "C482861": {
+  "Value": "4.53Ω",
+  "Manufacturer": "YAGEO(国巨)",
+  "Manufacturer Part": "RC0603FR-074R53L",
+  "Supplier": "LCSC",
+  "Supplier Part": "C482861",
+  "Supplier Footprint": "0603",
+  "JLCPCB Part Class": "Extended Part",
+  "LCSC Part Name": "厚膜电阻 4.53Ω ±1% 100mW",
+  "Datasheet": "https://item.szlcsc.com/datasheet/RC0603FR-074R53L/490722.html",
+  "refs": [
+   "R73"
+  ],
+  "Tolerance": "±1%",
+  "Power(Watts)": "100mW",
+  "Voltage-Supply(Max)": "75V",
+  "Temperature Coefficient": "±200ppm/℃",
+  "Type": "厚膜电阻"
+ },
+ "C125627": {
+  "Manufacturer": "森霸",
+  "Manufacturer Part": "GL5528",
+  "Supplier": "LCSC",
+  "Supplier Part": "C125627",
+  "LCSC Part Name": "GL5528",
+  "Supplier Footprint": "插件,P=3mm",
+  "Datasheet": "https://item.szlcsc.com/datasheet/GL5528/136905.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "RT1"
+  ]
+ },
+ "C19273956": {
+  "Manufacturer": "HC(虹成电子)",
+  "Manufacturer Part": "HC-FPC-0.5-40P-CSH20",
+  "Supplier": "LCSC",
+  "Supplier Part": "C19273956",
+  "LCSC Part Name": "间距:0.5mm P数:40P 抽屉式 上接",
+  "Supplier Footprint": "SMD,P=0.5mm,卧贴",
+  "Datasheet": "https://item.szlcsc.com/datasheet/HC-FPC-0.5-40P-CSH20/20558506.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J4"
+  ]
+ },
+ "C19273959": {
+  "Manufacturer": "HC(虹成电子)",
+  "Manufacturer Part": "HC-FPC-0.5-6P-CXH20",
+  "Supplier": "LCSC",
+  "Supplier Part": "C19273959",
+  "LCSC Part Name": "间距:0.5mm P数:6P 抽屉式 下接",
+  "Supplier Footprint": "SMD,P=0.5mm,卧贴",
+  "Datasheet": "https://item.szlcsc.com/datasheet/HC-FPC-0.5-6P-CXH20/20558509.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "J5"
+  ]
+ },
+ "C326721": {
+  "Value": "91kΩ",
+  "Manufacturer": "YAGEO(国巨)",
+  "Manufacturer Part": "RT0603BRD0791KL",
+  "Supplier": "LCSC",
+  "Supplier Part": "C326721",
+  "LCSC Part Name": "薄膜电阻 91kΩ ±0.1% 100mW",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/RT0603BRD0791KL/306815.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "R3"
+  ]
+ },
+ "C2828630": {
+  "Value": "21kΩ",
+  "Manufacturer": "Viking(光颉)",
+  "Manufacturer Part": "AR03BTCX2102",
+  "Supplier": "LCSC",
+  "Supplier Part": "C2828630",
+  "LCSC Part Name": "薄膜电阻 21kΩ ±0.1% 100mW",
+  "Supplier Footprint": "0603",
+  "Datasheet": "https://item.szlcsc.com/datasheet/AR03BTCX2102/2977099.html",
+  "JLCPCB Part Class": "Extended Part",
+  "refs": [
+   "R4"
+  ]
+ }
+}

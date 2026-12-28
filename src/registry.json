@@ -1,0 +1,470 @@
+{
+ "C2879851": {
+  "device": "F1C200S",
+  "deviceUuid": "bf48ec05f5be43989288227e670e3515",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "e54024f3bf104481812b0c1f349c3469",
+  "footprintUuid": "f0128de6b4564ca99f2c8b9ba2d5088c",
+  "footprintName": "QFN-88_L10.0-W10.0-P0.40-BL-EP6.75",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C79313": {
+  "device": "SY8088AAC",
+  "deviceUuid": "6f9ec2218b944a1f8861bf2712e30c2e",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "83e20239fb674b5da95de5f75cb20c58",
+  "footprintUuid": "124f07aad233471aaaadd3ad027839dc",
+  "footprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C43389": {
+  "device": "SWPA3015S2R2MT",
+  "deviceUuid": "13dab2f7c4764e8fa55670206e261dca",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "900e9981a73b44c2a0ba5c870322b467",
+  "footprintUuid": "0cba8923d30144b48b5ef796b0868ea3",
+  "footprintName": "IND-SMD_L3.0-W3.0",
+  "nameSource": "={Value}"
+ },
+ "C25803": {
+  "device": "0603WAF1003T5E",
+  "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "6d3562bdc96243ae97feaf073d2c8f4e",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C25808": {
+  "device": "0603WAF1203T5E",
+  "deviceUuid": "22de8dddb7d840b89bb36fd55bcaec49",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "cc02c924e60c4be6843d916f2319f216",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C17024": {
+  "device": "CL21A106KPFNNNE",
+  "deviceUuid": "2c8bdaeb33624757a7871109432b253d",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "569518b3a7454a648d67d6a3ad9c2121",
+  "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+  "footprintName": "C0805",
+  "nameSource": "={Value}"
+ },
+ "C307529": {
+  "device": "CL21A226MPCLRNC",
+  "deviceUuid": "a924184d31dc4cc6965d6b40914d887e",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "c2246a792b1546c09282b502733c5016",
+  "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+  "footprintName": "C0805",
+  "nameSource": "={Value}"
+ },
+ "C91701": {
+  "device": "0603CG220J500NT",
+  "deviceUuid": "f1e68e97d2584dcdb8d93e4b2ea1e3fe",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "f29edc2c965040d18e55601e6e856cfa",
+  "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+  "footprintName": "C0603",
+  "nameSource": "={Value}"
+ },
+ "C194395": {
+  "device": "ME6211C25M5G-N",
+  "deviceUuid": "9b25f8b3c2c04b998ebd61b3f4ede970",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "6f8979958aa14b04992bbaaac2584e3d",
+  "footprintUuid": "124f07aad233471aaaadd3ad027839dc",
+  "footprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C1592": {
+  "device": "CL10A105KO8NNNC",
+  "deviceUuid": "6e73d6a3c4084768b6e24485ee6a6cf7",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "08ca3ea412cc4bdeb477561d2aac4081",
+  "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+  "footprintName": "C0603",
+  "nameSource": "={Value}"
+ },
+ "C1705": {
+  "device": "CL10A475KP8NNNC",
+  "deviceUuid": "987f80ff894645ac9ea0899fccfa76c8",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "3758143a489b434d9bb91234372b313f",
+  "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+  "footprintName": "C0603",
+  "nameSource": "={Value}"
+ },
+ "C53099": {
+  "device": "ME6211C28M5G-N",
+  "deviceUuid": "365f1d7c444f4969acb0b115d72370e5",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "e34f0aabfb044f88868372233564eb1c",
+  "footprintUuid": "124f07aad233471aaaadd3ad027839dc",
+  "footprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C14663": {
+  "device": "CC0603KRX7R9BB104",
+  "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "061a2c804ac94030b09af596bddca03c",
+  "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+  "footprintName": "C0603",
+  "nameSource": "={Value}"
+ },
+ "C25811": {
+  "device": "0603WAF2003T5E",
+  "deviceUuid": "8492e9c42c704af98a070b91ba967cca",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "ec5e6c585bf74aaabe97266e808464f9",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C22975": {
+  "device": "0603WAF2001T5E",
+  "deviceUuid": "6be16cec9a3d42638a80c882d111290e",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "c3d76ecd42d649c98163049793df89b9",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C70590": {
+  "device": "X322524MOB4SI",
+  "deviceUuid": "2cebed4a339144f388f5f33aa263363a",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "9bb96ddcd6cb49f0b3efa23c8e867579",
+  "footprintUuid": "7ad2c95bfc5a4739a91ef8a01dcb9dc1",
+  "footprintName": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+  "nameSource": "={Value}"
+ },
+ "C92671": {
+  "device": "0603CG180J500NT",
+  "deviceUuid": "e3c1b710088848ad86f82d9d7f432e76",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "6a5b0113ead646b0b2db6aee17b0fec9",
+  "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+  "footprintName": "C0603",
+  "nameSource": "={Value}"
+ },
+ "C25804": {
+  "device": "0603WAF1002T5E",
+  "deviceUuid": "b948db94476e4027ac8953235755ec96",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "e23085a8f904493eb2ce369cbc1b267c",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C23197": {
+  "device": "0603WAF510JT5E",
+  "deviceUuid": "0483b58af7034e2bb3f63afe72ae8028",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "f53ec30f0b5146869bf28231b04dd4c5",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C455280": {
+  "device": "TS-1088R-02026",
+  "deviceUuid": "6b9818b3aca04c158ead64b470e78cb1",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "55c36e6ad67e4ed6aac61065b4f3d68b",
+  "footprintUuid": "9c6368306ce24298bf2ce130f6c4bcc6",
+  "footprintName": "SW-SMD_L3.9-W3.0-P4.45",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C22383473": {
+  "device": "SH-TF-01A",
+  "deviceUuid": "1afd8ba1568a4eaa9424963362ca1de1",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "e83fb69513d845b796e76ee0d716b38e",
+  "footprintUuid": "e1d21f575de84c8986df13d88893a0b3",
+  "footprintName": "TF-SMD_SH_SH-TF-01A",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C23345": {
+  "device": "0603WAF220JT5E",
+  "deviceUuid": "dc350a4449fc446cb76492694e54aa4c",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "7b764cce74a145b9b19cbfb2cf5035e3",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C25819": {
+  "device": "0603WAF4702T5E",
+  "deviceUuid": "eb537ff4734a4a4099440e2c368dc594",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "d72ab88d3b834aa08d563e40025dd42b",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C124376": {
+  "device": "B-2100S03P-A110",
+  "deviceUuid": "8c5282bb0a03497ca34b12735e6b8dae",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "5ea91463496b4920a481d1eaee83c158",
+  "footprintUuid": "28ec716cb96a485887b9d342b47ecf21",
+  "footprintName": "HDR-TH_3P-P2.54-V-M-1",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C4190": {
+  "device": "0603WAF2201T5E",
+  "deviceUuid": "98df714a70bd4b05a6b4009c95d1c8aa",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "47f5fbfdeb1b47d1892134fc19994816",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C21190": {
+  "device": "0603WAF1001T5E",
+  "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "25bf754adc304483add0d0d9357319e3",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C12624": {
+  "device": "KT-0603G",
+  "deviceUuid": "17e44128d9844dfbbaa973c52676ba94",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "f08da72b9d7f45febf4832ec10eadf2f",
+  "footprintUuid": "52397efb0c114c5ca131f1a452e65163",
+  "footprintName": "LED0603-RD",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C7440": {
+  "device": "PCF8563T/5,518",
+  "deviceUuid": "e588a2a78800406d9ceb6b6645fa52b7",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "6a7480f265404d9e80dfcf9c15280b59",
+  "footprintUuid": "f7d15c2fdb6442c7924d73bb1cadcb47",
+  "footprintName": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C7294751": {
+  "device": "DF2032K76812001",
+  "deviceUuid": "e33591847787459aae6b59df15bc544b",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "860e6f2513df411c816d53e582cbcdf0",
+  "footprintUuid": "1786f564be324085a5abad47ce59fb1e",
+  "footprintName": "CRYSTAL-SMD_L3.2-W1.5-FC-135R32.7680KF-A3",
+  "nameSource": "={Value}"
+ },
+ "C964723": {
+  "device": "BS-12-B3AA003",
+  "deviceUuid": "1ea85f37c1444db19b2bec55e2a3f9dd",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "47838306e7964037b781812092cc5661",
+  "footprintUuid": "ab770c09451e4a079b0acdb875cb175b",
+  "footprintName": "BAT-SMD_BS-12-B3AA011",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C181110": {
+  "device": "BAV70",
+  "deviceUuid": "d6fa62cbadef4d0c8efc98af954e7a42",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "77855b9422e9403d89bc1f8c1ab4dded",
+  "footprintUuid": "bdad16194d454cb292a50525f39c3ffd",
+  "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C124378": {
+  "device": "B-2100S04P-A110",
+  "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "0a714aacf2ef40d6b515461b004ad926",
+  "footprintUuid": "55a1ecf332f24bc1b8208f936e198213",
+  "footprintName": "HDR-TH_4P-P2.54-V-M",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C21189": {
+  "device": "0603WAF0000T5E",
+  "deviceUuid": "fc38f436091b49a696be03a7955956ed",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "43176f66ee384f75aaae3d2a44b56c54",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C22775": {
+  "device": "0603WAF1000T5E",
+  "deviceUuid": "5303080f43d74b41ae76fc5142aa97e5",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "22d0f9a0d19246ba9a49e0617e0d8ef8",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C20917": {
+  "device": "AO3400A_C20917",
+  "deviceUuid": "2b6cc05daeb34c16b9e00706a375fc9f",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "797c499756fa423ab81653205133cd20",
+  "footprintUuid": "bdad16194d454cb292a50525f39c3ffd",
+  "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C329448": {
+  "device": "8002A",
+  "deviceUuid": "25ec832353514a01adf4faf634db0fe3",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "7412d434a75a4eb8b43f35e4adcc6673",
+  "footprintUuid": "9a7a99f8efd1447bb8a97e5685d724e2",
+  "footprintName": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C160402": {
+  "device": "SM02B-SRSS-TB(LF)(SN)",
+  "deviceUuid": "da46b87d5762441a89a5a75edf0e7e02",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "e02fc5e8a68f41d0aeeb8bca09a3e08f",
+  "footprintUuid": "efcba7828482492da967487a53ae8f7c",
+  "footprintName": "CONN-SMD_2P-P1.00_SM02B-SRSS-TB-LF-SN",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C165948": {
+  "device": "TYPE-C-31-M-12",
+  "deviceUuid": "74d31c19993b4b9581f3175a7da4b280",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "8de51be61d8845edaaae6c1109a76c83",
+  "footprintUuid": "6be549a13f5d4c07a7d9efa614d32ed9",
+  "footprintName": "USB-C_SMD-TYPE-C-31-M-12_1",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C6165195": {
+  "device": "SMD1206-200/06N",
+  "deviceUuid": "4d580859394344b696ab97de0b69a36b",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "1683b9bfad154d4b9cfe44160e7d1326",
+  "footprintUuid": "bceff88935294c458669a62ec8559940",
+  "footprintName": "F1206",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C23186": {
+  "device": "0603WAF5101T5E",
+  "deviceUuid": "b5d09b57bc354a60b86d6a6308651647",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "ab4a1b05c63347fc877e30d15b95594f",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C2827654": {
+  "device": "USBLC6-2SC6_C2827654",
+  "deviceUuid": "1691a8838ade4f6a89754000ea61bc3e",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "b6956bfb52da4d31a5bd32bb2653af6a",
+  "footprintUuid": "3c60dc918974420eb4105dc403eb98d3",
+  "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C58756": {
+  "device": "TPS61165DBVR",
+  "deviceUuid": "e1bab778e65547b5b49948dc4d2163b2",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "05ce7f1eb76a42769d2a02cb41d596ad",
+  "footprintUuid": "47d9e12405e949c2b190fdcf22199fbb",
+  "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C38117": {
+  "device": "SWPA4030S100MT",
+  "deviceUuid": "4f25de85e0fe40228bc6bd7c4e1390e4",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "00273cbb0962440996d8ad7daa092627",
+  "footprintUuid": "f492d897c3844917a614085e79477e0a",
+  "footprintName": "IND-SMD_L4.0-W4.0",
+  "nameSource": "={Value}"
+ },
+ "C408259": {
+  "device": "SS16_C408259",
+  "deviceUuid": "3bbcfda52fa64fbfa65c3095b143a621",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "af4411cef98d4ab9880932e45cd8c7cf",
+  "footprintUuid": "42b4bdb98f6a4c60a2cd002e6c0ea909",
+  "footprintName": "SMA_L4.4-W2.6-LS5.0-RD",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C21120": {
+  "device": "CL10B224KA8NNNC",
+  "deviceUuid": "a744235dbf374602b2efc75e41a2a614",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "c43fa86a7ef84e4789e0f58161fabf7e",
+  "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+  "footprintName": "C0603",
+  "nameSource": "={Value}"
+ },
+ "C50254": {
+  "device": "CL31B225KBHNNNE",
+  "deviceUuid": "0e6096e335414a7da7da0351fe9db168",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "df401d71c0ff4c93bad76482956bcb0b",
+  "footprintUuid": "f9883b5edc654f83a19cf28e812ef37d",
+  "footprintName": "C1206",
+  "nameSource": "={Value}"
+ },
+ "C482861": {
+  "device": "RC0603FR-074R53L",
+  "deviceUuid": "56cca70de21f4480bde6bfb01a29a337",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "106c58c616a54c69822a7e3fcb4c7832",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C125627": {
+  "device": "GL5528",
+  "deviceUuid": "ca5ceb106f704b17904998c7a472b47b",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "0bffeb3558a34dd293a203f8fdc2e261",
+  "footprintUuid": "d9469e5ef5d44822a609606da5c9eb90",
+  "footprintName": "RES-TH_L5.1-W4.3-P3.40-D0.5",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C19273956": {
+  "device": "HC-FPC-0.5-40P-CSH20",
+  "deviceUuid": "8068ed0b4fad4d2fa623d23919c2ed70",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "462d3b9f95c04228a7473edcdd38c2f2",
+  "footprintUuid": "dcd8798f22c64dc8b5f774a0a9d15017",
+  "footprintName": "FPC-SMD_40P-P0.50_HC-FPC-0.5-40P-CSH20",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C19273959": {
+  "device": "HC-FPC-0.5-6P-CXH20",
+  "deviceUuid": "67c6de49965f4be6afc3cdd1c6b95ed4",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "c4380bc809c04b3cb87e3d6a7cd736ae",
+  "footprintUuid": "6a54aa5c8dfc47db81e9095b8c2ad6f0",
+  "footprintName": "FPC-SMD_6P-P0.50_HC-FPC-0.5-6P-CXH20",
+  "nameSource": "={Manufacturer Part}"
+ },
+ "C326721": {
+  "device": "RT0603BRD0791KL",
+  "deviceUuid": "d764058b8b3b4de29297a370b8b1626b",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "ba53d0b2ed9e43dca0958e4bbff0f218",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ },
+ "C2828630": {
+  "device": "AR03BTCX2102",
+  "deviceUuid": "102ad57d55e3463e9db8b65ee2f31560",
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "symbolUuid": "3c2ca848bd684bb7bcae1909c64dc292",
+  "footprintUuid": "50b4943912284dab97752312e589e9e2",
+  "footprintName": "R0603",
+  "nameSource": "={Value}"
+ }
+}

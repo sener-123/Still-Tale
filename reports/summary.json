@@ -1,0 +1,35 @@
+{
+  "project": "StillFrame.eprj3",
+  "documents": {
+    "sch": {
+      "uuid": "900ed1b590987860",
+      "components": 134,
+      "drc": {},
+      "totalCount": 0,
+      "previews": [
+        "schematic-01.svg",
+        "schematic-02.svg",
+        "schematic-03.svg",
+        "schematic-04.svg",
+        "schematic-05.svg",
+        "schematic-06.svg",
+        "schematic-07.svg"
+      ]
+    },
+    "pcb": {
+      "uuid": "4197183d59e63e6c",
+      "components": 134,
+      "state": "failed",
+      "failedItems": 0,
+      "totalCount": 441,
+      "drc": {
+        "No Connection": 441
+      },
+      "previews": [
+        "board.pdf"
+      ]
+    }
+  },
+  "errors": [],
+  "previewErrors": []
+}

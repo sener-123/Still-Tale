@@ -1,0 +1,16 @@
+{
+  "previous_version": "E",
+  "version": "F",
+  "old_attrmatchcode_groups": 2,
+  "old_affected_references": 33,
+  "new_schematic_issues": 0,
+  "refitted_sku": [
+    "R73"
+  ],
+  "codes_checked": 52,
+  "identical_placements": 134,
+  "identical_pads_including_mechanical": 475,
+  "unchanged_contacts": 467,
+  "rules_identical": true,
+  "trace_count": 0
+}
