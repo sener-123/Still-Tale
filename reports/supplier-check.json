@@ -4,5 +4,10 @@
   "missing": 0,
   "mismatched": 0,
   "attribute_warning_groups": 0,
-  "affected_references": 0
+  "affected_references": 0,
+  "verified_native_documents_per_side": {
+    "Device": 52,
+    "Symbol": 52,
+    "Footprint": 28
+  }
 }

@@ -15,7 +15,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".work/packages"))
 from PIL import Image, ImageDraw, ImageFont
-from data import parts, pattern_title
+from data import parts
+from layout import pad_dimensions
+import vendor
 
 MM = .0254
 PAPER, INK, MUTED, RULE = "#f4f5f0", "#102f38", "#4e666b", "#c3d2cd"
@@ -121,7 +123,7 @@ def read_doc(src):
         net = netmap.get((owner,n,idx),netmap.get((owner,n,None),p.get("netName","")))
         shape = p["defaultPad"]
         hole = p.get("hole") or {}
-        pw,ph = shape["width"]*MM,shape["height"]*MM
+        pw,ph = (v*MM for v in pad_dimensions(shape))
         if (ang+p.get("padAngle",0))%180==90: pw,ph=ph,pw
         center = rot(p["centerX"],p["centerY"],x0,y0,ang)
         drill = max(hole.get("width",0),hole.get("height",0),hole.get("diameter",0))*MM
@@ -133,7 +135,10 @@ def read_doc(src):
             hole_w,hole_h=hole_h,hole_w
         item = dict(ref=ref if plated else "",ownerRef=ref,holeW=hole_w,holeH=hole_h,num=n,x=center[0],y=center[1],w=pw,h=ph,
                     oval=shape["padType"] in ("ELLIPSE","OVAL","ROUND"),hole=drill,
-                    plated=plated,net=net,layer=p["layerId"])
+                    plated=plated,net=net,layer=p["layerId"],shape=shape["padType"])
+        if shape["padType"]=="POLYGON":
+            ring,=paths(shape["path"])
+            item["polygon"]=[rot(u,v,x0,y0,ang) for u,v in ring]
         board["pads"].append(item)
         return item
     for owner,c in pcb["COMPONENT"].items():
@@ -144,6 +149,16 @@ def read_doc(src):
         if c["layerId"]!=1 or ang%90: raise ValueError("StillFrame viewer requires orthogonal top components")
         footprint = docs["FOOTPRINT",info["Footprint"]]
         devices = [pad_record(p,owner,ref,k,c["x"],c["y"],ang) for k,p in footprint["PAD"].items()]
+        # Native locator holes are multilayer circular cut-outs inside the footprint.
+        for fill in footprint["FILL"].values():
+            if fill["layerId"]!=12: continue
+            rings=fill["path"]
+            if not isinstance(rings[0],list):rings=[rings]
+            for command,px,py,r in rings:
+                assert command=="CIRCLE"
+                disk=dict(padType="ELLIPSE",width=2*r,height=2*r)
+                pad_record(dict(defaultPad=disk,centerX=px,centerY=py,plated=False,layerId=12),
+                           owner,ref,"",c["x"],c["y"],ang)
         part = parts.get(ref,{})
         fp = part.get("fp","")
         ext = pad_box(devices)
@@ -152,8 +167,8 @@ def read_doc(src):
                 "L3030":(3,3),"X3225":(3.2,2.5),"R0603":(1.6,.8),
                 "C0603":(1.6,.8),"LED0603":(1.6,.8),"C0805":(2,1.25),"SW-SMD":(3.9,2.93),
                 "SO8RTC":(4.9,3.9),"BS1220":(18.9,15.4),
-                "SOT23RTC":(1.32,2.9),"X3215":(3.2,1.5),"AUDIO8":(3.9,4.9),
-                "PPTC1206":(3.2,1.6),"BLDBV":(1.65,2.95),"ESD6":(1.65,2.95),
+                "SOT23RTC":(1.32,2.9),"X3215":(3.2,1.5),"AUDIO8":(4.9,3.9),
+                "PPTC1206":(3.2,1.6),"BLDBV":(1.65,2.95),"ESD6":(2.95,1.65),
                 "BL4040":(4,4),"BLSMA":(4.5,2.8),"C1206":(3.2,1.6),"LDR5":(5,5)}.get(fp)
         if fp.startswith("HDR"):
             x,y=(ext[0]+ext[2])/2,(ext[1]+ext[3])/2
@@ -162,7 +177,7 @@ def read_doc(src):
             dx,dy=0,0
             if fp.startswith("FPC"):
                 body=(25.6,5.8) if fp=="FPC40" else (8.6,5.2)
-                dy=1.04 if fp=="FPC40" else .74
+                dy=-1.49 if fp=="FPC40" else -1.20
             elif fp=="TF01A":
                 body=(14.75,14.5)
                 dy=(4.80-9.70)/2
@@ -179,9 +194,9 @@ def read_doc(src):
         body=(min(x-bw/2,ext[0]),min(y-bh/2,ext[1]),max(x+bw/2,ext[2]),max(y+bh/2,ext[3]))
         board["components"][ref] = dict(x=x,y=y,w=bw,h=bh,ext=ext,body=body,fp=fp,origin=origin,angle=ang,
                         value=part.get("value",info.get("Value",ref)),mpn=part.get("mpn",""),
-                        names=part.get("names",{}),lcsc=part.get("lcsc",""),footprintName=pattern_title(fp))
+                        names=vendor.names(ref),lcsc=part.get("lcsc",""),footprintName=footprint["META"]["META"]["title"])
     for p in pcb["PAD"].values(): pad_record(p)
-    board["guide"]=dict(J4="EP5006S-DCT · 40 针液晶屏",J5="GT911 · 6 针触摸屏",
+    board["guide"]=dict(J4="EP5006S-DCT · 40 针液晶屏",J5="GT911 · 6 针抽屉式触摸排线座",
                         U8="TPS61165 背光驱动",RT1="GL5528 环境光检测",U1="F1C200S 主控",
                         J2="TF 卡座 · 启动与照片存储",J1="USB-C 电源与数据",U6="PCF8563T 实时时钟",
                         BT1="CR1220 时钟电池",U7="8002A 单声道功放",J7="SH 1.0 mm 扬声器输出",
@@ -294,7 +309,9 @@ class BoardImage:
         for p in self.b["pads"]:
             x,y=p["x"],p["y"]
             if p["plated"]:
-                self.rect(x,y,p["w"],p["h"],PAD,r=0,oval=p["oval"])
+                if p.get("polygon"):self.d.polygon([self.xy(*pt) for pt in p["polygon"]],fill=PAD)
+                elif p["shape"]=="OVAL":self.rect(x,y,p["w"],p["h"],PAD,r=min(p["w"],p["h"])/2)
+                else:self.rect(x,y,p["w"],p["h"],PAD,r=0,oval=p["oval"])
                 if p["hole"]:
                     self.rect(x,y,p["holeW"],p["holeH"],"#061b22",r=min(p["holeW"],p["holeH"])/2)
             elif p["hole"]:
@@ -326,13 +343,14 @@ class BoardImage:
         self.rect(x,y-.24,w-.97,h-1.34,"#112930",MINT,.15,.09)
         self.rect(x,y-1.50,w-1.51,.48,"#263c46",r=.09)
         for i in range(n):
-            self.rect(first+i*.5,y-1.56,.22,.54,"#e8c485",r=.04)
+            self.rect(min(first,last)+i*.5,y-1.56,.22,.54,"#e8c485",r=.04)
         self.text(x,y+.29,"J4    LCD    /    40P" if ref=="J4" else "J5  TP 6P",
                   1.65 if ref=="J4" else 1.18,MINT)
-        self.dot(first,y+2.1,.56,"#c6352b")
-        self.text(first-.75,y+2.1,"1",.92,INK)
-        self.text(last+.30,y+2.1,str(n),.92,INK)
-        if n==40:self.text(x,y+2.1,"0.50 mm",.85,INK)
+        mark=y+(2.31 if n==40 else 2.05)
+        self.dot(first,mark,.56,"#c6352b")
+        self.text(first+(-.75 if first<last else .75),mark,"1",.92,INK)
+        self.text(last+(.30 if first<last else -.30),mark,str(n),.92,INK)
+        if n==40:self.text(x,mark,"0.50 mm",.85,INK)
         self.arrow(x,-3.73,0,-1,TEAL)
         self.text(x-2.08,-2.20,"TP" if ref=="J5" else "LCD",1.36,TEAL)
         self.text(x+2.12,-2.20,f"{n}P",1.36,TEAL)
@@ -493,8 +511,8 @@ class BoardImage:
         print("Small labels on bodies:",sorted(k for k in missing if k[0] in "CR" and k[1:].isdigit()))
 
         # Assembly-only typography, never added to the fabrication artwork.
-        self.text(18,59.2,"STILLFRAME    F",2.1,"#b6ded4","strong")
-        self.text(18,62.4,"F1C200S    /    EDITION F",1.09,"#82b9b5")
+        self.text(18,59.2,"STILLTALE",2.1,"#b6ded4","strong")
+        self.text(18,62.4,"F1C200S    /    REV F",1.09,"#82b9b5")
         self.text(50.8,18,"800 × 480",2.1,"#b6ded4","strong")
         self.text(50.8,21,"RGB666    /    GT911",1.09,MINT)
         self.text(5.2,47.5,"5V  /  DATA",1.00,SKY)
@@ -570,12 +588,12 @@ def poster(board,views,out):
         text(x,y+58,function_name("J4",k+1),38,INK,"mono","mm")
     x=margin+3350
     text(x,Y0+571,"J5",57,TEAL,"code")
-    text(x+115,Y0+568,"触摸排线",51,INK,"bold")
+    text(x+115,Y0+568,"触摸座脚号",51,INK,"bold")
     text(X-margin,Y0+569,"下接 0.5 mm",40,MUTED,"zh","rm")
     for k in range(6):
         Xn=x+61+183*k
-        text(Xn,Y0+690,str(k+1),36,TEAL,"code","mm")
-        text(Xn,Y0+754,function_name("J5",k+1),39,INK,"mono","mm")
+        text(Xn,Y0+690,str(6-k),36,TEAL,"code","mm")
+        text(Xn,Y0+754,function_name("J5",6-k),39,INK,"mono","mm")
     img.save(out/"assembly.png",dpi=(300,300))
 
 def viewer(board,views,out):
@@ -657,7 +675,7 @@ footer{border-top:1px solid var(--line);margin-top:11px;padding-top:10px;font-si
 </div>
 <aside>
 <form id="search"><input id="ref" list="references" type="search" placeholder="位号、网络、阻容值或立创编号" aria-label="位号、网络、阻容值或立创编号" autocomplete="off"><datalist id="references"></datalist><button type="submit">查找</button></form>
-<select id="batch" aria-label="按立创料号高亮同一批 0603 阻容"><option value="">0603 手焊 · 选取同料位号</option></select>
+<select id="batch" aria-label="按立创料号高亮同一批 0603 阻容"><option value="">0603 · 选取同料位号</option></select>
 <select id="network" aria-label="选择网络"><option value="">高亮同一网络的焊盘</option></select>
 <div id="ports" role="group" aria-label="查看板边接口"></div>
 <div class="info"><h2 id="title"></h2><p id="subtitle"></p></div>
@@ -723,7 +741,8 @@ function draw(){
  }
  for(const p of B.pads){
    if(!((matchNet&&p.net===matchNet)||(pin&&chosen===p.ref&&p.num===pin)))continue;
-   elt('rect',{x:p.x-p.w/2,y:p.y-p.h/2,width:p.w,height:p.h,rx:p.oval?p.w/2:.02,
+   if(p.polygon)elt('polygon',{points:p.polygon.map(t=>t.join(',')).join(' '),fill:'#fff777','fill-opacity':.80,stroke:'#fff777','stroke-width':.076});
+   else elt('rect',{x:p.x-p.w/2,y:p.y-p.h/2,width:p.w,height:p.h,rx:p.oval?p.w/2:.02,
        fill:'#fff777','fill-opacity':.80,stroke:'#fff777','stroke-width':.076});
    if(p.hole)elt('rect',{x:p.x-p.holeW/2,y:p.y-p.holeH/2,width:p.holeW,height:p.holeH,rx:Math.min(p.holeW,p.holeH)/2,fill:'#123a40'});
  }
@@ -747,7 +766,7 @@ function info(subset=null){
    $('title').textContent=chosen+'  /  '+c.value;
    $('subtitle').textContent=[B.guide[chosen],c.footprintName,c.mpn===c.value?'':c.mpn,c.lcsc,'X '+fmt(c.origin[0])+'  Y '+fmt(H-c.origin[1])+'  '+c.angle+'°'].filter(Boolean).join('  ·  ');
    if(chosen==='J7')$('subtitle').textContent+='。开口朝下，左正右负。3、4 仅用于固定。两端均不可接地。';
-   if(chosen==='J4'||chosen==='J5')$('subtitle').textContent+='。'+(chosen==='J4'?'上接':'下接')+'，0.5 mm，开口向上，左端为屏端第 1 脚，换库请核对方向。';
+   if(chosen==='J4'||chosen==='J5')$('subtitle').textContent+='。'+(chosen==='J4'?'上接':'下接')+'，0.5 mm，开口向上，左端为屏端第 1 脚。'+(chosen==='J5'?'触摸座左起为 6 至 1 脚，座 6 接屏 1 RST。':'液晶座左起为 1 至 40 脚。');
    if(chosen==='J2')$('subtitle').textContent+='。卡口朝下，从底边插入 TF 卡。';
    if(chosen==='J3'||chosen==='J6')$('subtitle').textContent+='。I/O 使用 '+B.pads.find(p=>p.ref==='J6'&&p.num==='2').net+' 电源，TX 和 RX 为主控端信号。';
    $('subtitle').textContent+=' 点击脚号放大焊盘。';

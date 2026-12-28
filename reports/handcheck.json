@@ -8,63 +8,91 @@
   "passives_0603": 87,
   "lots_0603": 22,
   "passive_pads_checked": 174,
+  "all_rc_pads_checked": 202,
+  "land_source": "eda.lib_Footprint.getDocumentSource",
+  "native_lands": {
+    "C0805": {
+      "width_mm": 1.410005,
+      "height_mm": 1.35001,
+      "pitch_mm": 1.999996,
+      "gap_mm": 0.589991
+    },
+    "C0603": {
+      "width_mm": 0.799998,
+      "height_mm": 0.899998,
+      "pitch_mm": 1.400048,
+      "gap_mm": 0.60005
+    },
+    "C1206": {
+      "width_mm": 1.485011,
+      "height_mm": 1.727987,
+      "pitch_mm": 3.18516,
+      "gap_mm": 1.700149
+    },
+    "R0603": {
+      "width_mm": 0.806475,
+      "height_mm": 0.864006,
+      "pitch_mm": 1.506728,
+      "gap_mm": 0.700253
+    }
+  },
   "min_envelope_gap_mm": [
-    0.50062,
+    0.5449,
     "C1",
-    "R62"
+    "U2"
   ],
   "reference": "Nominal area of component body and pads, excluding lettering and solder tolerances.",
   "decoupling_to_nearest_soc_supply_mm": {
     "C11": [
-      1.92,
+      2.41294,
       "U1.5"
     ],
     "C12": [
-      1.73318,
+      2.21417,
       "U1.20"
     ],
     "C13": [
-      1.69415,
+      1.73355,
       "U1.50"
     ],
     "C14": [
-      2.29214,
+      2.92626,
       "U1.67"
     ],
     "C15": [
-      1.8341,
-      "U1.73"
+      1.97033,
+      "U1.67"
     ],
     "C16": [
-      1.53831,
+      2.00062,
       "U1.22"
     ],
     "C17": [
-      1.73318,
+      2.33348,
       "U1.35"
     ],
     "C18": [
-      2.32946,
+      2.76093,
       "U1.71"
     ],
     "C19": [
-      2.29214,
+      2.40516,
       "U1.30"
     ],
     "C20": [
-      1.55045,
+      1.65075,
       "U1.30"
     ],
     "C21": [
-      1.56649,
+      1.66884,
       "U1.34"
     ],
     "C22": [
-      2.44416,
+      3.4677,
       "U1.36"
     ],
     "C23": [
-      2.01343,
+      2.69536,
       "U1.80"
     ]
   },

@@ -1,45 +1,45 @@
 {
   "parts": 134,
-  "pads": 475,
-  "free_pads": 8,
+  "pads": 477,
+  "free_pads": 10,
   "minimum": {
     "edge": {
-      "mm": 0.4625,
+      "mm": 0.46249,
       "pads": [
-        "J7.3"
+        "J7.4"
       ]
     },
     "internal": {
-      "mm": 0.17,
+      "mm": 0.19962,
       "pads": [
-        "J4.1",
-        "J4.2"
+        "J1.B6",
+        "J1.A8"
       ]
     },
     "between": {
-      "mm": 0.318,
+      "mm": 0.31839,
       "pads": [
         "J1.A1B12",
-        "MH3.0"
+        "MH5.0"
       ]
     }
   },
   "paths_mm": {
-    "pixel_clock": 2.22489,
-    "xtal_in": 3.32415,
-    "xtal_out": 5.36004,
-    "sd_start": 1.80732,
-    "sd_end": 14.57434,
-    "lcd_supply": 2.58215,
-    "ctp_supply": 2.70149,
-    "rtc_oscin": 2.56968,
-    "rtc_oscout": 2.56968,
-    "led_sw": 9.24409,
-    "audio_supply": 2.03029,
-    "usb_minus": 2.24468,
-    "usb_plus": 2.24468,
-    "buck1_in": 1.625,
-    "buck2_in": 1.625
+    "pixel_clock": 2.31736,
+    "xtal_in": 3.67756,
+    "xtal_out": 5.91152,
+    "sd_start": 1.95299,
+    "sd_end": 14.71933,
+    "lcd_supply": 2.36603,
+    "ctp_supply": 2.27415,
+    "rtc_oscin": 2.56957,
+    "rtc_oscout": 2.56957,
+    "led_sw": 9.29941,
+    "audio_supply": 1.96858,
+    "usb_minus": 2.24447,
+    "usb_plus": 2.24447,
+    "buck1_in": 1.7999,
+    "buck2_in": 1.7999
   },
   "issues": []
 }

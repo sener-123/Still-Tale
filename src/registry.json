@@ -440,13 +440,13 @@
   "footprintName": "FPC-SMD_40P-P0.50_HC-FPC-0.5-40P-CSH20",
   "nameSource": "={Manufacturer Part}"
  },
- "C19273959": {
-  "device": "HC-FPC-0.5-6P-CXH20",
-  "deviceUuid": "67c6de49965f4be6afc3cdd1c6b95ed4",
+ "C5691131": {
+  "device": "HX0.5-6P CTXJ-H2.0 119",
+  "deviceUuid": "43849be0557340b09e0ed0ccbb36f7cc",
   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-  "symbolUuid": "c4380bc809c04b3cb87e3d6a7cd736ae",
-  "footprintUuid": "6a54aa5c8dfc47db81e9095b8c2ad6f0",
-  "footprintName": "FPC-SMD_6P-P0.50_HC-FPC-0.5-6P-CXH20",
+  "symbolUuid": "542e1a89a3cb4a4cb8763306c18e05d0",
+  "footprintUuid": "fe00f3f0869d46118714fc66cb46d0a5",
+  "footprintName": "FPC-SMD_6P-P0.50_HX0.5-6P-CTXJ-H2.0-119",
   "nameSource": "={Manufacturer Part}"
  },
  "C326721": {

@@ -66,14 +66,14 @@ disp_names=['LED_K','LED_A','GND','VDD']+[f'{ch}{i}' for ch in 'RGB' for i in ra
 disp_nets=['LED_AK_N','LED_AK_P',G,V]+[G if i<2 else 'LCD_'+ch+str(i) for ch in 'RGB' for i in range(8)]+[G,'LCD_PCLK','LCD_DISP','LCD_HS','LCD_VS','LCD_DE','',G,'','','','',G,G]
 add('J4','PANEL','LCD 40P','FPC40',disp_nets,disp_names,'HC-FPC-0.5-40P-CSH20')
 add('J5','TOUCH','CTP 6P','FPC6',['TP_RST_N',V,G,'TP_INT','I2C_SDA','I2C_SCL',G,G],
-    ['RST','VCC','GND','INT','SDA','SCL','SH1','SH2'],'HC-FPC-0.5-6P-CXH20')
+    ['RST','VCC','GND','INT','SDA','SCL','SH1','SH2'],'HX0.5-6P CTXJ-H2.0 119')
 r(19,'22R','PCLK_SRC','LCD_PCLK');r(20,'10k','LCD_DISP',G)
 r(21,'10k',V,'TP_RST_N')
 c(40,'4.7uF',V);c(41,'100nF',V);c(42,'1uF',V);c(43,'100nF',V)
 for mod in modules:mod.populate(add,c,r)
 
 # All 52 catalog records verified by JLCEDA lib_Device.getByLcscIds.
-# This maps purchase fields only. Preserve local symbols, lands and logical numbering.
+# Source pin lists use panel sequence. vendor.py resolves native device pins and resources.
 from pathlib import Path
 import json
 catalog=json.loads(Path(__file__).with_name('catalog.json').read_text(encoding='utf8'))
@@ -84,10 +84,7 @@ for code,rec in catalog.items():
         mapped.add(ref)
         parts[ref].update(lcsc=code,mpn=rec['Manufacturer Part'])
 assert mapped==set(parts)
-def purchase(p):
-    return {key:val for key,val in catalog[p['lcsc']].items() if key!='refs' and val}
-
-# Retain local UUIDs and local pad definitions, naming packages from the verified catalog.
+# Verified upstream JLCEDA library IDs and official package names.
 registry=json.loads(Path(__file__).with_name('registry.json').read_text(encoding='utf8'))
 package_titles={}
 for p in parts.values():

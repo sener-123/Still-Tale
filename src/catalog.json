@@ -750,14 +750,14 @@
    "J4"
   ]
  },
- "C19273959": {
-  "Manufacturer": "HC(虹成电子)",
-  "Manufacturer Part": "HC-FPC-0.5-6P-CXH20",
+ "C5691131": {
+  "Manufacturer": "hanxia(韩下)",
+  "Manufacturer Part": "HX0.5-6P CTXJ-H2.0 119",
   "Supplier": "LCSC",
-  "Supplier Part": "C19273959",
-  "LCSC Part Name": "间距:0.5mm P数:6P 抽屉式 下接",
+  "Supplier Part": "C5691131",
+  "LCSC Part Name": "抽屉式 下接 P数:6P 间距:0.5mm",
   "Supplier Footprint": "SMD,P=0.5mm,卧贴",
-  "Datasheet": "https://item.szlcsc.com/datasheet/HC-FPC-0.5-6P-CXH20/20558509.html",
+  "Datasheet": "https://item.szlcsc.com/datasheet/HX0.5-6P%2520CTXJ-H2.0%2520119/6613223.html",
   "JLCPCB Part Class": "Extended Part",
   "refs": [
    "J5"

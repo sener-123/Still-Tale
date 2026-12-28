@@ -23,7 +23,9 @@ tails={'J4':(40,lcd_left,20.50,48.95),'J5':(6,ctp_left,3.50,50.60)}
 for ref,(_,left,width,_) in tails.items():
     p=next(item for item in d['ports'] if item['ref']==ref)
     target=left+width/2-(120.70-112)/2
-    assert abs(p['mouth'][0]-target)<.01 and p['face']=='N',(ref,p['mouth'],target)
+    assert abs(p['mouth'][0]-target)<.001 and p['face']=='N',(ref,p['mouth'],target)
+    assert abs(p['mouth'][1]-(67.19 if ref=='J4' else 66.80))<.001 and not checks[ref]['blocked_by']
+    assert abs(d['bodies'][ref][1]-(60.95 if ref=='J4' else 61.15))<.001
     a,_,b,_=checks[ref]['zone_mm']
     assert abs((a+b)/2-target)<.01, (ref,'Regenerate port_check.json')
 for f,a in [('M','msyh.ttc'),('B','msyhbd.ttc')]:
@@ -64,7 +66,7 @@ dim(x,44.6,120.70,'120.70')
 box(x,y,120.7,75.8)
 txt(x+60.35,y+16,'5.0″    /    TFT    /    800 × 480',15,ink,True,'center')
 txt(x+60.35,y+26,'外形 120.70 × 75.80     ·     厚 4.15 ± 0.10（不含胶）',9,light,False,'center')
-txt(x+60.35,y+36,'两条排线的触点都从左侧 1 脚开始，间距 0.50。',8,ink,False,'center')
+txt(x+60.35,y+36,'两条排线的屏端 1 脚都在左侧，触点间距 0.50。',8,ink,False,'center')
 txt(x+60.35,y+43,'虚线为尾端中心轴。仅示意端头，未画柔性段轮廓。',8,light,False,'center')
 dim(x+36.46,y+62,62.73,'两尾端中心距  62.73')
 for ref,(n,dx,w,dist) in tails.items():
@@ -79,7 +81,7 @@ for ref,(n,dx,w,dist) in tails.items():
     box(u,v-h,w,h,col,green if lcd else sky)
     for i in range(n):
         xx=u+.5+i*.5
-        line(xx,v-(3.5 if lcd else 3.4),xx,v,red if i==0 else ink,.3,not lcd)
+        line(xx,v-(3.2 if lcd else 3.4),xx,v,red if i==0 else ink,.3,not lcd)
     dot(u+.5,v+1.2,.42)
     txt(cx,182,'正面露铜' if lcd else '背面露铜',8,col,True,'center')
 # Numerical references sit between the two tails and outside the folding zone.
@@ -91,7 +93,7 @@ for i,(label,disp,touch) in enumerate([
     txt(91,ty,disp,8,teal,True,'right')
     txt(106,ty,touch,8,blue,True,'right')
     if i in (0,4):line(58,ty+1.8,106,ty+1.8,grey,.15)
-txt(83,174,'红点标记 1 脚',7.5,red,True,'center')
+txt(83,174,'红点标记屏端 1 脚',7.5,red,True,'center')
 X,Y=165,53
 dim(X,44.6,112,'112.00')
 box(X-4.35,Y-3.9,120.7,75.8,grey,None,True)
@@ -121,22 +123,29 @@ for p in d['ports']:
             n=tails[ref][0]
             for i in range(n):
                 xx=cx+(i-(n-1)*.5)*.5
-                line(xx,v+h-1.80,xx,v+h,red if i==0 else ink,.33)
-            dot(cx-(n-1)*.25,v+h+1,.4)
-            txt(cx,v+h+5,'40P  上接' if n==40 else '6P  下接',7,col,True,'center')
+                line(xx,v+h-1.80,xx,v+h,red if i==0 else ink,.30)
+            # The two socket numbers are printed in the same order as the
+            # native board. The red contact on the left mates to panel pin 1.
+            txt(cx-(n-1)*.25-.5,v+h+2.1,'1' if n==40 else '6',5.5,red,True,'center')
+            txt(cx+(n-1)*.25+.5,v+h+2.1,'40' if n==40 else '1',5.5,ink,True,'center')
+            caption=cx if n==40 else cx-3
+            txt(caption,v+h+5,'40P  上接' if n==40 else '6P  下接',7,col,True,'center')
+            txt(caption,v+h+9,'屏 1 → J4.1' if n==40 else '屏 1 → J5.6',7.2,red,True,'center')
         if ref=='J7':dot(cx-.5,v-1,.4)
-txt(221,80,'PCB    /    112 × 68',12,ink,True,'center')
-txt(221,87,'安装孔  4 × Ø2.70     •     孔距  105 × 61',8,light,False,'center')
-txt(221,94,'浅绿为操作预留区，外圈虚线为屏体投影。',7.5,light,False,'center')
+txt(221,77,'PCB    /    112 × 68',12,ink,True,'center')
+txt(221,83.5,'安装孔  4 × Ø2.70     •     孔距  105 × 61',8,light,False,'center')
+txt(221,89.5,'浅绿为操作预留区，外圈虚线为屏体投影。',7.5,light,False,'center')
+txt(221,96.5,'J5 从左向右为 6、5、4、3、2、1 脚，对应屏端 1 至 6 脚。',8,blue,True,'center')
+txt(221,102,'RST      VCC      GND      INT      SDA      SCL',7.5,blue,True,'center')
 txt(160,138,'03    折返后的接触面',11,teal,True)
 txt(282,138,'侧视示意    /    非等比例',7.5,light,False,'right')
 for i in range(2):
     x0=160+i*63
     col=blue if i else teal
     box(x0,142,59,22,col,sky if i else green)
-    txt(x0+3,148.2,'J5   触摸   /   下接' if i else 'J4   显示   /   上接',8.5,col,True)
+    txt(x0+3,148.2,'J5  下接   /   C5691131' if i else 'J4   显示   /   上接',8.5,col,True)
     txt(x0+3,154.6,'触点朝向 PCB' if i else '触点背向 PCB',8.2,ink,True)
-    txt(x0+3,160.4,'左 1 脚  RST' if i else '左 1 脚  LED−',7.6,ink)
+    txt(x0+3,160.4,'左端  J5.6  RST' if i else '左端  J4.1  LED−',7.6,ink)
     # Enlarged side sections. The red strip represents exposed copper.
     box(x0+36,157.2,19.5,1.6,ink,ink)
     txt(x0+46,162.5,'PCB',6,light,True,'center')

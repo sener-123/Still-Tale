@@ -1,9 +1,10 @@
 """Audit the physical pad shapes and matching SKU in both native exports."""
 from pathlib import Path
-import csv,json,math,itertools,re
+import csv,json,math,zipfile
 from collections import Counter
 from preview import read_doc
 from data import parts
+from verify_online import records
 root=Path(__file__).resolve().parents[1]; rep=root/'reports'
 b=read_doc(root/'StillFrame/pcb/StillFrame F.epcb2')
 def js(s):return json.loads((rep/s).read_text('utf8'))
@@ -15,6 +16,20 @@ def nearest(r):
     return min((gap(rect,q['body']),k) for k,q in b['components'].items() if k!=r)
 def byref(f):
     return {q['props']['Designator']:q['props'] for q in js(f)['components'].values()}
+
+def stock_lands(archive,code):
+    """Read the original unrotated land geometry in mil from JLCEDA."""
+    src=json.loads(archive.read(code+'.json'))
+    assert src['d']['otherProperty']['Supplier Part']==code
+    pads={str(b['num']):b for a,b in records(src['footprint']) if a['type']=='PAD'}
+    assert set(pads)=={'1','2'},code
+    for pad in pads.values():
+        assert pad['defaultPad']['padType']=='RECT' and not pad.get('hole') and not pad.get('padAngle'),code
+    a,b=pads['1'],pads['2']
+    assert a['defaultPad']==b['defaultPad'] and a['centerY']==b['centerY']==0,code
+    assert a['centerX']==-b['centerX'] and b['centerX']>0,code
+    return tuple(.0254*x for x in (a['defaultPad']['width'],a['defaultPad']['height'],2*b['centerX']))
+
 sch,pcb=byref('sch_netlist.json'),byref('pcb_netlist.json')
 pmap={(p['ref'],p['num']):p for p in b['pads'] if p['ref']}
 refs=[r for r,p in parts.items() if p['kind'] in ('C','R')]
@@ -25,23 +40,35 @@ assert all('0402' not in r['fp'] for r in parts.values())
 assert min(nearest(r)[0] for r in parts)>=.50
 assert {r for r in refs if parts[r]['fp']=='C0805'}==set('C1 C2 C4 C5 C24 C25 C26 C27 C34 C37 C38 C52 C67'.split())
 assert parts['C72']['fp']=='C1206' and parts['C72']['lcsc']=='C50254'
-lots=Counter();rows=[]
+with zipfile.ZipFile(root/'src/library.zip') as library:
+    lands={code:stock_lands(library,code) for code in {parts[r]['lcsc'] for r in refs}}
+lots=Counter();rows=[];dimensions={}
 for r in refs:
     p=parts[r]
-    if p['fp'] not in ('R0603','C0603'):continue
-    w,h,pitch=(.975,.95,1.825) if p['kind']=='R' else (1.075,.95,1.725)
+    w,h,pitch=lands[p['lcsc']]
+    size=dict(width_mm=round(w,6),height_mm=round(h,6),pitch_mm=round(pitch,6),gap_mm=round(pitch-w,6))
+    assert dimensions.setdefault(p['fp'],size)==size,r
     for props in sch[r],pcb[r]:
-        assert props['FootprintName']==p['fp'] and props['Supplier Footprint']=='0603'
+        assert props['FootprintName']==p['fp'] and props['Supplier Footprint']==p['fp'][1:],r
         assert props['Supplier Part']==p['lcsc'] and props['Manufacturer Part']==p['mpn']
         assert props['Assembly Label']==p['value']
     a,c=pmap[r,'1'],pmap[r,'2']
-    for pad in (a,c):
-        assert not pad['hole'] and not pad['oval']
-        assert sorted((round(pad['w'],5),round(pad['h'],5)))==sorted((w,h)),r
-    assert abs(center(a,c)-pitch)<1e-5 and abs(w+pitch-2.8)<1e-5
-    dist,other=nearest(r)
     x,y=b['components'][r]['origin']
-    rows.append([r,p['value'],p['lcsc'],p['mpn'],p['fp'],round(x,5),round(b['h']-y,5),b['components'][r]['angle'],w,h,pitch,round(pitch-w,3),dist,other,'OK'])
+    angle=b['components'][r]['angle']
+    rw,rh=(h,w) if angle%180 else (w,h)
+    theta=math.radians(angle)
+    for sign,pad in ((-1,a),(1,c)):
+        assert not pad['hole'] and not pad['oval'] and pad['layer']==1,r
+        assert abs(pad['w']-rw)<1e-6 and abs(pad['h']-rh)<1e-6,r
+        # The viewer measures down from the board top. Allow two 5-decimal roundings.
+        dx=sign*pitch/2*math.cos(theta)
+        dy=-sign*pitch/2*math.sin(theta)
+        assert abs(pad['x']-x-dx)<2e-5 and abs(pad['y']-y-dy)<2e-5,r
+    assert abs(center(a,c)-pitch)<2e-5 and pitch>w,r
+    if p['fp'] not in ('R0603','C0603'):continue
+    dist,other=nearest(r)
+    rows.append([r,p['value'],p['lcsc'],p['mpn'],p['fp'],round(x,5),round(b['h']-y,5),angle,
+                 round(w,6),round(h,6),round(pitch,6),round(pitch-w,6),dist,other,'OK'])
     lots[p['lcsc']]+=1
 assert len(rows)==87
 for props in sch['R73'],pcb['R73']:
@@ -57,6 +84,7 @@ for i in range(11,24):
     a=pmap[key,'1']
     distances[key]=min((center(a,p),'U1.'+n) for (r,n),p in pmap.items() if r=='U1' and p['net']==a['net'])
 stats=dict(passive_footprints=counts,passives_0603=len(rows),lots_0603=len(lots),passive_pads_checked=len(rows)*2,
+           all_rc_pads_checked=len(refs)*2,land_source='eda.lib_Footprint.getDocumentSource',native_lands=dimensions,
            min_envelope_gap_mm=min((nearest(r)[0],r,nearest(r)[1]) for r in parts),
            reference='Nominal area of component body and pads, excluding lettering and solder tolerances.',
            decoupling_to_nearest_soc_supply_mm=distances,

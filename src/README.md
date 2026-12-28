@@ -1,16 +1,32 @@
 # StillFrame F 复验方法
 
-日常编辑可直接打开 [StillFrame.eprj3](../StillFrame/StillFrame.eprj3)。以下命令在 Frame-F 根目录运行，使用 Windows、Python 3.12、Pillow、ReportLab、微软雅黑、已加入 PATH 的 lceda-pro。请在新副本中操作，重建会写入同名设计文件。保留原始交付包用于比较。
+日常编辑直接打开 [StillFrame.eprj3](../StillFrame/StillFrame.eprj3)，保留同目录下的 sch 和 pcb。下列命令在 Frame-F 目录执行，使用 Windows、Python 3.12、Pillow、ReportLab、微软雅黑和 PATH 中的 lceda-pro。
 
-1. data.py、layout.py 定义设计网络、封装和初始位置，handplace.json 保存手焊版的最终覆盖坐标，rtc.py、audio.py、light.py 定义各功能块。先运行 `py -B -X utf8 src/board.py`，脚本会调用 schematic.py 并写出工程。C71 的通道编号由组件 ID 解析，随本版原理图网表读回为 $6c15。重新生成后以原生导出为准，不手动替换通道前缀。
-2. 运行 `py -B -X utf8 src/check_format.py StillFrame reports`。复制整个 StillFrame 文件夹到新的临时位置，运行 `py -B -X utf8 src/inspect_cli.py 临时位置/StillFrame/StillFrame.eprj3 reports`。CLI 在打开时可能回写副本。核对 reports/summary.json 和 DRC 详情，正常导出不表示 PCB 已连接。
-3. 依次运行 `py -B -X utf8 src/guide.py`、`py -B -X utf8 src/preview.py "StillFrame/pcb/StillFrame F.epcb2" reports`、`py -B -X utf8 src/audit.py`、`py -B -X utf8 src/panel_check.py`。最后一项将厂商引脚表、触点与固定脚尺寸独立写成断言，若更换屏型号先重新核对规格书。
-4. 焊盘间距检查使用本机 esc-pcb-layout 技能下的 scripts/check_layout.py，以 reports/layout.json 为输入，参数 `--out reports/placement_check.json`。接口净空检查可直接运行工程附带的 `py -B -X utf8 src/check_ports.py reports/ports.json --out reports/port_check.json`，输入含义见[规则](ports.md)。
-5. 运行 `py -B -X utf8 src/fit.py` 生成原尺寸对位图，该图使用 F 版的矩形板及指定屏体尺寸。导出图纸缩放到 A4 横向时保持 100% 比例。
+## 设计和库数据
 
-6. `py -B -X utf8 src/check_supplier.py` 核对两份网表、配单表与 src/catalog.json 中的采购数据快照，并用 src/registry.json 核对 52 个在线器件的封装名和显示字段。数据来自 eda.lib_Device.getByLcscIds 及 eda.lib_Footprint.get。复核时不要以在线库直接覆盖自建排座。同步更新供货属性和自定义封装时，再次确认引脚方向和焊盘尺寸。J4、J5 的 0.33 mm 焊盘宽度在原图 0.35 ±0.05 mm 范围内。
-7. 运行 `py -B -X utf8 src/handcheck.py`，检查 87 颗手焊阻容的形状、焊盘中心距和外包矩形净距。手焊料号分组由 preview.py 按最终工程的立创编号生成。changes.csv 和 revision.json 是从 E 版到 F 版的一次性差异记录。
+- data.py、rtc.py、audio.py、light.py 保存物料及电气功能定义。pinmap.json 把屏端序号及旧固定片序号映射到库引脚。尤其注意 J5 屏 1 对座 6。装配和采购以工程及报告中的库编号为准。
+- library.zip 中按立创编号保存的 JSON 来自 eda.lib_Device.getByLcscIds、eda.lib_Symbol.getDocumentSource、eda.lib_Footprint.getDocumentSource。placed.json 保存 eda.sch_PrimitiveComponent.create 实放的器件、符号与封装文档。pcb.json 保存 eda.pcb_PrimitiveComponent.create 返回的 134 个实例 ID 及保存后的记录。库内原始坐标是首次放置值。最终位置与角度见 placement_native.json。
+- vendor.py 读取实放文档。原理图和 PCB 嵌入同一套来源标识、器件和关联资源。J3 的旧版库记录缺少 4.1 所需的 7 个字段，导出时只补两个 ATTR 的 bold、italic 为 false 和三个 PAD 的 padLen 为 0。源记录保留在压缩包中。
+- schematic.py 和 sch_peripherals.py 根据实际库脚位置连接七页原理图。layout.py 从库图元计算焊盘位置和外形。board.py 同步原理图唯一 ID、通道编号和网络，保留库封装、板框与板级标识。重复构建会覆盖同名图纸。手工改图后需先同步脚本或备份。
+- [changes.csv](../reports/changes.csv) 和 [revision.json](../reports/revision.json) 是本次对 Git 基线 c1479e5 的比较记录。坐标以板框左下为原点，单位 mm，正角度为顶视逆时针。库零度方向或原点变化会影响坐标和角度。对位以焊盘和接口朝向为准。
 
-这些脚本用于复验本版原理图和顶面正交摆放的无布线 PCB。改变外形、屏幕、封装、层面或开始布线后，需要同步修改检查项。
+## 复核步骤
 
-8. 如需只查背光采样电阻，可运行 `py -B -X utf8 src/verify_online.py --r73`。也可运行 `py -B -X utf8 src/verify_online.py`，在独立的半离线会话中复查 52 个立创编号及其关联封装。命令不写入工程，也不会重命名或替换焊盘。目录变更或网络故障会让复查中止，交付时使用的记录保存在 src/catalog.json 与 src/registry.json 中。reports/R73.json 是换料时读回的器件及封装信息。
+1. 仅需重建时运行 `py -B -X utf8 src/board.py`。工程已有的索引和原理图配置保留。常规查图与检查无需重建。
+2. 运行 `py -B -X utf8 src/check_format.py StillFrame reports`。把整个 StillFrame 目录复制到临时位置，运行 `py -B -X utf8 src/inspect_cli.py 临时位置/StillFrame/StillFrame.eprj3 reports`。CLI 打开时可能回写副本。检查 reports/summary.json 和原始 DRC 详情。工具能打开工程与 PCB 的 DRC 是否通过是两项独立检查。
+3. 按顺序运行下列命令。audit.py 核对全部焊盘与原生 DRC，列出 441 个未连接焊盘和 J5 的五对内部间距。脚本通过仅表示当前检查结果与记录一致。
+
+```powershell
+py -B -X utf8 src/guide.py
+py -B -X utf8 src/preview.py "StillFrame/pcb/StillFrame F.epcb2" reports
+py -B -X utf8 src/audit.py
+py -B -X utf8 src/panel_check.py
+py -B -X utf8 src/check_supplier.py
+py -B -X utf8 src/handcheck.py
+```
+
+4. 使用 esc-pcb-layout 技能目录下的 scripts/check_layout.py，参数为 `reports/layout.json --out reports/placement_check.json`。0.152 mm 阈值下间距问题应为零。J5 使用 C5691131，五对相邻触点的净距见 [J5-spacing.csv](../reports/J5-spacing.csv)。接口检查运行 `py -B -X utf8 src/check_ports.py reports/ports.json --out reports/port_check.json`。输入见[接口检查规则](ports.md)。
+5. 用装有 ReportLab 的 Python 运行 `src/fit.py`。A4 横向打印用 100% 比例，按页上 50 mm 刻度校核。机械干涉及锁扣夹持需实物验证。
+6. 可选在线核对命令为 `py -B -X utf8 src/verify_online.py`，加 `--r73` 只查 C482861。该脚本使用单独的半离线会话，按库标识、型号、属性及图元核对快照，联网查询不覆盖工程。库内容变更后需重新确认器件适配。
+
+以上检查针对 F 版的元器件面正交放置和未布线状态。更换型号或开始布线后需同步调整检查依据。

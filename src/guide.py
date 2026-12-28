@@ -17,7 +17,7 @@ main{width:96%;max-width:1800px;margin:auto}section{margin:28px auto 60px}h1{fon
 @media print{html,body,section,main,main.zoom{margin:0;padding:0;width:100%;max-width:none;background:white}nav,h1{display:none}section:not(:last-child){break-after:page}img{box-shadow:none;width:100%;max-height:284mm;object-fit:contain}}
 </style><nav><b>STILLFRAME <span>/ F</span></b><a href="#s1">01 主控</a><a href="#s2">02 电源</a><a href="#s3">03 接口</a><a href="#s4">04 显示</a><a href="#s5">05 操作</a><a href="#s6">06 音频</a><a href="#s7">07 背光</a><button onclick="zoom()">放大 / 还原</button><button onclick="print()">打印 A3</button></nav><main>"""
 for n,label in enumerate(['主控、时钟与参考电压','5 V 输入与四路电源','启动卡、扩展与调试','5 英寸 RGB 显示与 GT911 触控','时钟、按键和 Wi-Fi 扩展','单声道音频与扬声器','USB-C、恒流背光与光感'],1):
-    svg=(folder/f'schematic-0{n}.svg').read_bytes()
+    svg=(folder/f'schematic-0{n}.svg').read_bytes().replace(b'fill="url(#gridPattern)"',b'fill="#fff"')
     data=base64.b64encode(svg).decode()
     html+=f'<section id="s{n}"><h1><span>0{n} / 07</span>{label}</h1><img alt="{label}" src="data:image/svg+xml;base64,{data}" onclick="zoom(event)"></section>'
 html+='''</main><script>function zoom(e){const m=document.querySelector("main"),img=e?.target;let x,y;if(img){let r=img.getBoundingClientRect();x=(e.clientX-r.left)/r.width;y=(e.clientY-r.top)/r.height}m.classList.toggle("zoom");if(img){let r=img.getBoundingClientRect();window.scrollBy(r.left+x*r.width-e.clientX,r.top+y*r.height-e.clientY)}else window.scrollTo(0,scrollY)}</script></html>'''

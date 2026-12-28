@@ -1,7 +1,8 @@
 """Compare local board catalog to both independent JLCEDA netlist exports and the purchase BOM."""
 from pathlib import Path
-from collections import Counter
-import csv,json,re
+from collections import Counter,defaultdict
+import csv,json,re,zipfile
+from verify_online import records,compare_doc
 base=Path(__file__).resolve().parents[1]
 out=base/'reports'
 def js(p):return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -31,6 +32,71 @@ assert all(q['Manufacturer Part']==cat[q['LCSC Part #']]['Manufacturer Part'] fo
 assert all(q['Footprint']==reg[q['LCSC Part #']]['footprintName'] for q in manifest)
 assert all(q['工程封装']==reg[q['立创编号']]['footprintName'] for q in read('BOM.csv'))
 assert all(q['Footprint']==reg[sku[q['Designator']]]['footprintName'] for q in read('position.csv'))
+
+def verify_sources(paths,netlist):
+    """Follow every instance to its embedded library documents and the CLI originals."""
+    with zipfile.ZipFile(base/'src/library.zip') as z:
+        originals={k:json.loads(z.read(k+'.json')) for k in reg}
+    seen=set()
+    upstream=defaultdict(set)
+    for path in paths:
+        docs={}
+        metadata={}
+        attrs=defaultdict(dict)
+        for h,b in records(path.read_text(encoding='utf-8-sig')):
+            if h['type']=='DOCHEAD':
+                kind=b['docType']
+                if kind in ('SYMBOL','DEVICE','FOOTPRINT'):
+                    key=(kind,b['uuid'])
+                    assert key not in docs,(path,key)
+                    docs[key]=[]
+            elif kind in ('SYMBOL','DEVICE','FOOTPRINT'):
+                docs[key].append((h,b))
+                if h['type']=='META':metadata[key]=b
+            elif kind in ('SCH_PAGE','PCB') and h['type']=='ATTR' and b.get('parentId'):
+                attrs[b['parentId']][b['key']]=b.get('value')
+        checked=set()
+        for instance in attrs.values():
+            if not instance.get('Device'):continue
+            ref=instance['Designator']
+            assert ref in sku and ref not in seen,(path,ref)
+            seen.add(ref)
+            code=sku[ref]
+            src=originals[code]
+            d=src['d']
+            props=metadata['DEVICE',instance['Device']]['attributes']
+            assert props['Supplier Part']==code,(path,ref)
+            for k,v in d['otherProperty'].items():
+                if k in ('Symbol','Footprint'):continue
+                if k=='3D Model' and v and '|' not in v:v+='|'+d['libraryUuid']
+                assert props.get(k)==v,(path,ref,k,props.get(k),v)
+                if k=='Designator':continue
+                if k=='Name' and path.suffix=='.epcb2' and v.startswith('={') and v.endswith('}'):
+                    v=props[v[2:-1]]
+                assert netlist[ref].get(k)==v,(path,ref,k,netlist[ref].get(k),v)
+            for kind in ('Device','Symbol','Footprint'):
+                uid=instance['Device'] if kind=='Device' else props[kind]
+                if kind!='Symbol' or path.suffix=='.esch2':
+                    assert instance[kind]==netlist[ref][kind]==uid,(path,ref,kind)
+                key=(kind.upper(),uid)
+                doc=docs[key]
+                meta=metadata[key]
+                origin=reg[code][kind.lower()+'Uuid']
+                assert d['uuid' if kind=='Device' else kind.lower()+'Uuid']==origin,(ref,kind)
+                assert d['libraryUuid']==reg[code]['libraryUuid']
+                assert meta['source']==origin+'|'+d['libraryUuid'],(path,ref,kind)
+                upstream[kind].add(meta['source'])
+                if kind!='Device' and key not in checked:
+                    compare_doc(records(src[kind.lower()]),doc,(path,ref,kind))
+                checked.add(key)
+        assert checked==set(docs),(path,set(docs)-checked)
+    assert seen==set(sku),set(sku)-seen
+    return {k:len(v) for k,v in upstream.items()}
+
+design=base/'StillFrame'
+library=verify_sources((design/'sch').rglob('*.esch2'),maps[0])
+assert library==verify_sources((design/'pcb').glob('*.epcb2'),maps[1])
+assert library=={'Device':52,'Symbol':52,'Footprint':28},library
 rows=[]
 for ref in sorted(sku,key=lambda x:(re.match('[A-Z]+',x)[0],int(re.search('[0-9]+',x)[0]))):
     code=sku[ref];a,b=[m[ref] for m in maps]
@@ -49,10 +115,10 @@ with (out/'supplier-check.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w.writerows(rows)
 with (out/'catalog-check.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f)
-    w.writerow(['立创编号','用量','位号','库器件','厂家','厂家型号','库封装名','器件UUID','库封装UUID','两侧属性'])
+    w.writerow(['立创编号','用量','位号','库器件','厂家','厂家型号','库封装名','器件UUID','库封装UUID','两侧属性','库符号UUID','库UUID','两侧原生符号与封装'])
     for code,v in cat.items():
         z=reg[code]
-        w.writerow([code,len(v['refs']),' '.join(v['refs']),z['device'],v['Manufacturer'],v['Manufacturer Part'],z['footprintName'],z['deviceUuid'],z['footprintUuid'],'OK'])
-stats=dict(total=len(rows),distinct_lcsc_numbers=len(cat),missing=0,mismatched=0,attribute_warning_groups=len(warnings),affected_references=len(warned))
+        w.writerow([code,len(v['refs']),' '.join(v['refs']),z['device'],v['Manufacturer'],v['Manufacturer Part'],z['footprintName'],z['deviceUuid'],z['footprintUuid'],'OK',z['symbolUuid'],z['libraryUuid'],'OK'])
+stats=dict(total=len(rows),distinct_lcsc_numbers=len(cat),missing=0,mismatched=0,attribute_warning_groups=len(warnings),affected_references=len(warned),verified_native_documents_per_side=library)
 print(stats)
 (out/'supplier-check.json').write_text(json.dumps(stats,indent=2),encoding='utf8')

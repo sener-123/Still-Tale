@@ -6,30 +6,30 @@ R1 R68 R72,3,100k,R0603,0603WAF1003T5E,C25803,厚膜电阻 100kΩ ±1% 100mW · 
 R2,1,120k,R0603,0603WAF1203T5E,C25808,厚膜电阻 120kΩ ±1% · 厚膜 1%，0603,,,https://item.szlcsc.com/26551.html,R0603
 C1 C4 C24 C25 C26 C27 C34 C37 C38 C67,10,10uF,C0805,CL21A106KPFNNNE,C17024,10uF ±10% 10V · X5R / X7R，建议耐压 10 V，核直流偏压,,,https://item.szlcsc.com/17708.html,C0805
 C2 C5 C52,3,22uF,C0805,CL21A226MPCLRNC,C307529,22uF ±20% 10V · X5R / X7R，建议耐压 10 V，核直流偏压,,,https://item.szlcsc.com/291203.html,C0805
-C3 C6,2,22pF,C0603,0603CG220J500NT,C91701,22pF ±5% 50V · C0G / NP0，±5%，50 V，手焊焊盘,,,https://item.szlcsc.com/92890.html,C0603
+C3 C6,2,22pF,C0603,0603CG220J500NT,C91701,22pF ±5% 50V · C0G / NP0，±5%，50 V，0603,,,https://item.szlcsc.com/92890.html,C0603
 R3,1,91k 0.1%,R0603,RT0603BRD0791KL,C326721,薄膜电阻 91kΩ ±0.1% 100mW · 0603 薄膜，0.1%，25 ppm/℃，共用 I/O 电源反馈，锁定阻值和精度,,,https://item.szlcsc.com/306815.html,R0603
 R4,1,21k 0.1%,R0603,AR03BTCX2102,C2828630,薄膜电阻 21kΩ ±0.1% 100mW · 0603 薄膜，0.1%，25 ppm/℃，共用 I/O 电源反馈，锁定阻值和精度,,,https://item.szlcsc.com/2977099.html,R0603
 U4,1,ME6211C25M5G-N,SOT23-5,ME6211C25M5G-N,C194395,CE 高有效，核对输出电压及温升,0.0537,0.0537,https://item.szlcsc.com/235633.html,SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR
 C7 C9 C28 C42 C63 C64 C65,7,1uF,C0603,CL10A105KO8NNNC,C1592,1uF ±10% 16V · X5R / X7R，建议耐压 10 V，核直流偏压,,,https://item.szlcsc.com/1944.html,C0603
 C8 C10 C29 C32 C33 C40 C70,7,4.7uF,C0603,CL10A475KP8NNNC,C1705,4.7uF ±10% 10V · X5R / X7R，建议耐压 10 V，核直流偏压,,,https://item.szlcsc.com/2057.html,C0603
 U5,1,ME6211C28M5G-N,SOT23-5,ME6211C28M5G-N,C53099,CE 高有效，核对输出电压及温升,0.0655,0.0655,https://item.szlcsc.com/54115.html,SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR
-C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C30 C31 C39 C41 C43 C50 C53 C60 C61 C62 C66 C73,25,100nF,C0603,CC0603KRX7R9BB104,C14663,100nF ±10% 50V · X7R，50 V，±10%，0603 手焊焊盘,,,https://item.szlcsc.com/15331.html,C0603
+C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C30 C31 C39 C41 C43 C50 C53 C60 C61 C62 C66 C73,25,100nF,C0603,CC0603KRX7R9BB104,C14663,100nF ±10% 50V · X7R，50 V，±10%，0603,,,https://item.szlcsc.com/15331.html,C0603
 R5,1,200k,R0603,0603WAF2003T5E,C25811,200kΩ ±1% 100mW 厚膜电阻 · 厚膜 1%，0603,,,https://www.lcsc.com/product-detail/C25811.html,R0603
 R6 R7,2,2k,R0603,0603WAF2001T5E,C22975,厚膜电阻 2kΩ ±1% · 厚膜 1%，0603,,,https://item.szlcsc.com/23702.html,R0603
 Y1,1,24MHz,X3225,X322524MOB4SI,C70590,无源 24 MHz，CL 12 pF，1/3 有源端，2/4 接地,,,https://item.szlcsc.com/71688.html,CRYSTAL-SMD_4P-L3.2-W2.5-BL
-C35 C36,2,18pF,C0603,0603CG180J500NT,C92671,18pF ±5% 50V · C0G / NP0，±5%，50 V，手焊焊盘,,,https://item.szlcsc.com/93864.html,C0603
+C35 C36,2,18pF,C0603,0603CG180J500NT,C92671,18pF ±5% 50V · C0G / NP0，±5%，50 V，0603,,,https://item.szlcsc.com/93864.html,C0603
 R8 R20 R21 R50 R51 R52 R53 R67 R74 R75,10,10k,R0603,0603WAF1002T5E,C25804,厚膜电阻 10kΩ ±1% 100mW · 厚膜 1%，0603,,,https://item.szlcsc.com/26547.html,R0603
 R9,1,51R,R0603,0603WAF510JT5E,C23197,厚膜电阻 51Ω ±1% · 厚膜 1%，0603,,,https://item.szlcsc.com/23924.html,R0603
 SW1,1,RESET,SW-SMD,TS-1088R-02026,C455280,两焊盘常开，3.9 × 2.93 mm,,,https://item.szlcsc.com/457635.html,SW-SMD_L3.9-W3.0-P4.45
 J2,1,microSD,TF01A,SH-TF-01A,C22383473,自弹式，9 脚 CD 悬空，10 至 13 接地，需另购存储卡,,,https://item.szlcsc.com/23926537.html,TF-SMD_SH_SH-TF-01A
 R10 R19 R60 R61 R62,5,22R,R0603,0603WAF220JT5E,C23345,22Ω ±1% 100mW 厚膜电阻 · 厚膜 1%，0603,,,https://www.lcsc.com/product-detail/C23345.html,R0603
 R11 R12 R13 R14 R15 R64 R65 R66,8,47k,R0603,0603WAF4702T5E,C25819,厚膜电阻 47kΩ ±1% · 厚膜 1%，0603,,,https://item.szlcsc.com/26562.html,R0603
-J3,1,UART0,HDR3,B-2100S03P-A110,C124376,2.54 mm 单排直针，孔径 1.0 mm,,,https://item.szlcsc.com/125651.html,HDR-TH_3P-P2.54-V-M-1
+J3,1,UART0,HDR3,B-2100S03P-A110,C124376,2.54 mm 单排直针，库孔径 1.10 mm,,,https://item.szlcsc.com/125651.html,HDR-TH_3P-P2.54-V-M-1
 R16 R17,2,2.2k,R0603,0603WAF2201T5E,C4190,厚膜电阻 2.2kΩ ±1% · 厚膜 1%，0603,,,https://item.szlcsc.com/4597.html,R0603
 R18 R54,2,1k,R0603,0603WAF1001T5E,C21190,1kΩ ±1% 100mW 厚膜电阻 · 厚膜 1%，0603,,,https://item.szlcsc.com/21904.html,R0603
 D1,1,GREEN,LED0603,KT-0603G,C12624,0603 翠绿 高亮 · 0603，1 脚为阴极,,,https://item.szlcsc.com/13258.html,LED0603-RD
 J4,1,LCD 40P,FPC40,HC-FPC-0.5-40P-CSH20,C19273956,40P 0.50 mm，1 脚在左，上接。配 EP5006S-DCT，屏体另计,,,https://item.szlcsc.com/20558506.html,FPC-SMD_40P-P0.50_HC-FPC-0.5-40P-CSH20
-J5,1,CTP 6P,FPC6,HC-FPC-0.5-6P-CXH20,C19273959,6P 下接 0.50 mm，左起按 CTP50066 屏端脚号，1 脚 RST，GT911,,,https://item.szlcsc.com/20558509.html,FPC-SMD_6P-P0.50_HC-FPC-0.5-6P-CXH20
+J5,1,CTP 6P,FPC6,HX0.5-6P CTXJ-H2.0 119,C5691131,6P 0.50 mm 抽屉式下接，H2.0，排线厚 0.30 mm，座 6→1 对应屏 1→6，座 6 为 RST，座 1 为 SCL，GT911,,,https://item.szlcsc.com/6613223.html,FPC-SMD_6P-P0.50_HX0.5-6P-CTXJ-H2.0-119
 U6,1,PCF8563T,SO8RTC,"PCF8563T/5,518",C7440,PCF8563T，7 位地址 0x51，SO8，注意非 TSSOP 版,0.4828,0.4828,https://www.lcsc.com/product-detail/C7440.html,SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
 Y2,1,32.768kHz,X3215,DF2032K76812001,C7294751,无源音叉晶体，按 12.5 pF 负载设计，需校时,,,https://www.lcsc.com/product-detail/C7294751.html,CRYSTAL-SMD_L3.2-W1.5-FC-135R32.7680KF-A3
 BT1,1,CR1220,BS1220,BS-12-B3AA003,C964723,此料号为电池座，另配一次性 CR1220，正极朝上,,,https://item.szlcsc.com/1049689.html,BAT-SMD_BS-12-B3AA011

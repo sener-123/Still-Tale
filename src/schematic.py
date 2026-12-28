@@ -2,7 +2,8 @@
 from pathlib import Path
 from collections import defaultdict
 import json, re
-from data import parts, uid, modules, rgbpins, purchase, pattern_title, registry
+from data import parts, uid
+import vendor
 
 INK, MUTED, ACCENT, BORDER = '#19334A', '#41576B', '#00665E', '#8FA9AD'
 RED, TRACE, NET, SYMBOL = '#8F3C25', '#196048', '#0B4C89', '#69352B'
@@ -10,9 +11,6 @@ STAMP = 1798387038000
 PAGE_NAMES = ['01 Core','02 Power','03 Interfaces','04 Display','05 Controls','06 Audio','07 Input']
 def dump(v):
     return json.dumps(v,ensure_ascii=False,separators=(',',':'))
-
-def identify(name,id):
-    return dump(dict(uuid=id,name=name,source=''))
 
 def font(size=10,align='LEFT_MIDDLE',color=INK,bold=False):
     return dict(fontSize=size,fontFamily='Arial',fontWeight=bold,italic=False,
@@ -26,21 +24,15 @@ class Doc:
     """A native document with local UUIDs and an increasing logical ticket per atom."""
     def __init__(self,typ,docid,**meta):
         self.oid=docid
-        self.part=None
         head=dict(docType=typ,uuid=docid,client=uid('StillFrame.sch'),updateTime=STAMP,
                   version=str(STAMP),editVersion='2.3.0',user={})
         self.lines=['{"type":"DOCHEAD"}||'+dump(head)+'|']
         self.put('META','META',source='',**meta)
-        if typ!='DEVICE':
-            self.put('CANVAS','CANVAS',originX=0,originY=0)
-        if typ=='SYMBOL':
-            self.part=self.put('PART',uid('unit:'+docid),title='')
+        self.put('CANVAS','CANVAS',originX=0,originY=0)
     def put(self,typ,oid=None,**fields):
         n=len(self.lines)
         oid=oid or uid(self.oid+'/'+str(n))
         if typ not in ['META','PART','CANVAS']:
-            if self.part:
-                fields['partId']=self.part
             if typ not in ['LINE']:
                 fields.update(zIndex=n,locked=False)
             if typ!='WIRE':
@@ -52,9 +44,11 @@ class Doc:
                     pt['y']=-pt['y']
         self.lines.append(dump(dict(type=typ,ticket=n,id=oid))+'||'+dump(fields)+'|')
         return oid
-    def attr(self,parent,key,val,x=None,y=None,align='LEFT_MIDDLE',size=10,color=INK,bold=False):
+    def attr(self,parent,key,val,x=None,y=None,align='LEFT_MIDDLE',size=10,color=INK,bold=False,rotation=0):
+        fmt=font(size,align,color,bold)
+        fmt["rotation"]=rotation
         return self.put('ATTR',parentId=parent,key=key,value=val,x=x,y=y,
-            keyVisible=False,valueVisible=x is not None,**font(size,align,color,bold))
+            keyVisible=False,valueVisible=x is not None,**fmt)
     def text(self,x,y,value,size=11,color=INK,bold=False,a='LEFT_MIDDLE'):
         self.put('TEXT',x=x,y=y,value=value,**font(size,a,color,bold))
     def box(self,x,y,x2,y2,color=BORDER,width=.7,fill=''):
@@ -63,93 +57,23 @@ class Doc:
     def poly(self,*pts,color=SYMBOL,width=1.25,closed=False):
         self.put('POLY',points=[dict(x=x,y=y) for x,y in pts],closed=closed,
                  startShape=None,endShape=None,**pen(color,width))
-    def dot(self,x,y,r=1.7):
-        self.put('CIRCLE',centerX=x,centerY=y,radius=r,**pen(SYMBOL,1.0))
+def pin_data(symbol):
+    """Read the active library unit and its contact points in drawing coordinates."""
+    rows=symbol.records
+    part,=[a['id'] for a,v in rows if a['type']=='PART']
+    numbers={v['parentId']:str(v['value']) for a,v in rows
+             if a['type']=='ATTR' and v['key']=='Pin Number'}
+    pads={}
+    for a,v in rows:
+        if a['type']!='PIN':continue
+        key=a['id']
+        y=-v['y'] if v.get('yAxisDirection')=='up' else v['y']
+        pads[numbers[key]]=(v['x'],y,v.get('rotation') or 0,key)
+    return part,pads
 
-class Symbol(Doc):
-    def __init__(self,p):
-        super().__init__('SYMBOL',uid('sym:'+p['kind']),title=p['kind'],
-                         description='',tags=['StillFrame'],docType=2)
-        self.p=p
-        self.pads={}
-        self.nc={}
-        self.attr(self.part,'Symbol',self.oid)
-        self.attr(self.part,'Name',p['kind'])
-        self.attr(self.part,'Designator',re.sub(r'\d+$','?',p['ref']))
-    def pin(self,num,x,y,length=20,angle=0,etype='Passive',visible=True,name=None):
-        num=str(num)
-        name=name or self.p['names'].get(num,num)
-        assert num in self.p['pins'] and num not in self.pads, (self.p['ref'],num)
-        self.pads[num]=(x,y)
-        parent=self.put('PIN',display=True,x=x,y=y,length=length,rotation=angle,
-                        color=SYMBOL,pinShape='NONE')
-        self.nc[num]=parent
-        if visible:
-            d=1 if angle==0 else -1
-            self.attr(parent,'Pin Name',name,x+d*(length+5),y,
-                      'LEFT_MIDDLE' if d>0 else 'RIGHT_MIDDLE',10,INK)
-            self.attr(parent,'Pin Number',num,x+d*length/2,y-6,'CENTER_MIDDLE',8.5,RED)
-        else:
-            self.attr(parent,'Pin Name',name)
-            self.attr(parent,'Pin Number',num)
-        self.attr(parent,'Pin Type',etype)
-        if not self.p['pins'][num]:
-            self.attr(parent,'NO_CONNECT','yes')
-    def standard(self,code):
-        """IEC-style passives. Terminal 1 at left except for LEDs with K at right."""
-        if code=='C':
-            self.poly((-3,-9),(-3,9),width=2)
-            self.poly((3,-9),(3,9),width=2)
-            h=3
-        elif code=='L':
-            for x in (-12,-6,0,6):
-                self.poly((x,0),(x+.5,-3),(x+1.75,-5),(x+4.25,-5),(x+5.5,-3),(x+6,0))
-            h=12
-        elif code in ['SW','K']:
-            self.dot(-10,0);self.dot(10,0)
-            self.poly((-10,-5),(10,-5));self.poly((0,-5),(0,-11))
-            self.poly((-4,-11),(4,-11))
-            h=12
-        elif code in ['LED','D']:
-            self.poly((-7,-7),(-7,7),(7,0),(-7,-7))
-            self.poly((7,-7),(7,7),width=1.75)
-            for x in ((-4,3) if code=='LED' else ()):
-                self.poly((x,-8),(x+5,-13),(x+5,-10))
-                self.poly((x+5,-13),(x+2,-13))
-            h=7
-        else:
-            self.box(-11,-4,11,4,SYMBOL,1.25)
-            h=11
-        nums=list(self.p['pins'])
-        if code in ['LED','D'] and self.p['names'].get(nums[0],'').upper() in ['K','C','CATHODE','-']:
-            nums.reverse()
-        for n,dx in zip(nums,[-1,1]):
-            self.pin(n,dx*20,0,length=20-h,angle=0 if dx<0 else 180,visible=False)
-    def block(self,width,height,left,right):
-        self.box(-width//2,-height//2,width//2,height//2,SYMBOL,1.3)
-        for d,group in [(-1,left),(1,right)]:
-            for item in group:
-                self.pin(item[0],d*(width//2+20),item[1],20,0 if d<0 else 180,
-                         etype=item[2] if len(item)>2 else 'Passive',
-                         name=item[3] if len(item)>3 else None)
-
-def display_source(p):
-    # Default library field. Detailed local labels carry voltage/precision and function.
-    return registry[p['lcsc']]['nameSource']
-
-def device(p):
-    sym=uid('sym:'+p['kind'])
-    fp=uid('fp:'+p['fp'])
-    fields={'Symbol':sym,'Footprint':fp,'Designator':re.sub(r'\d+$','?',p['ref']),
-            'Assembly Label':p['value'],'Name':display_source(p),'Convert to PCB':'yes','Add into BOM':'yes',
-            'SymbolName':identify(p['kind'],sym),'FootprintName':identify(pattern_title(p['fp']),fp)}
-    fields.update(purchase(p))
-    return Doc('DEVICE',uid('dev:'+p['value']),title=p['value'],attributes=fields,
-               tags=['StillFrame'],images=[])
-
-def library(ref):
-    p=parts[ref]
-    return symbol(p).lines+device(p).lines
+def turn(x,y,angle):
+    for _ in range(angle//90):x,y=y,-x
+    return x,y
 
 class Sheet(Doc):
     def __init__(self,n,title,subtitle):
@@ -159,18 +83,20 @@ class Sheet(Doc):
         self.refs=[]
         self.channel_tags={}
         self.positions={}
+        self.facing={}
+        self.extensions={}
         self.edges=defaultdict(list)
         # A3 landscape, 1600 x 1120 design units, with a narrow print margin.
         self.box(0,0,1600,1120,INK,1.5)
         self.poly((0,76),(1600,76),color=INK,width=1.4)
         self.poly((0,1060),(1600,1060),color=INK,width=1.25)
         self.poly((205,0),(205,76),color=INK,width=1.25)
-        self.text(26,28,'StillFrame',24,INK,True)
+        self.text(26,28,'STILLTALE',24,INK,True)
         self.text(27,54,'F1C200S   /   64 MB DDR',10,ACCENT,True)
         self.text(235,28,title,21,INK,True)
         self.text(236,55,subtitle,11.5,MUTED)
         self.text(1568,38,'%02d   /   07'%n,21,ACCENT,True,'RIGHT_MIDDLE')
-        self.text(26,1090,'STILLFRAME   /   F',13,INK,True)
+        self.text(26,1090,'STILLTALE   /   F',13,INK,True)
         for i,item in enumerate(['主控','供电','存储与调试','屏幕与触控','时钟与按键','音频','背光与 USB'],1):
             self.text(227+(i-1)*155,1090,'0%d   %s'%(i,item),13,
                       ACCENT if i==n else MUTED,i==n)
@@ -180,15 +106,31 @@ class Sheet(Doc):
         self.poly((x,y+17),(x+w,y+17),color=BORDER,width=.85)
     def place(self,ref,x,y,angle=0,tag=None):
         p=parts[ref]
-        s=symbol(p)
-        sid=s.oid
-        fid=uid('fp:'+p['fp'])
-        did=uid('dev:'+p['value'])
-        attrs=dict(DeviceName=identify(p['value'],did),SymbolName=identify(p['kind'],sid),
-            FootprintName=identify(pattern_title(p['fp']),fid),Symbols='[]',Devices='[]',Footprints='[]')
+        s,d,f=vendor.symbol(p),vendor.device(p),vendor.footprint(p)
+        sid,did,fid=s.oid,d.oid,f.oid
+        part,pads=pin_data(s)
+        nets=vendor.pins(ref)
+        assert set(pads)==set(nets),(ref,pads,nets)
+        if tag is None:
+            tag=(x+14,y-7,'LEFT_MIDDLE') if angle in [90,270] else (x,y-30,'CENTER_MIDDLE')
+        # Center two-terminal symbols on the circuit row, including parts whose
+        # library origin is off-axis. The diode cathode faces the load.
+        if len(pads)==2:
+            terminal='2' if ref in ('D1','D10') else '1'
+            angle=(angle-pads[terminal][2])%360
+            dx,dy=turn(sum(k[0] for k in pads.values())//2,sum(k[1] for k in pads.values())//2,angle)
+            x-=dx
+            y-=dy
+        attrs=dict(DeviceName=vendor.ident(d),SymbolName=vendor.ident(s),
+                   FootprintName=vendor.ident(f),Symbols='[]',Devices='[]',Footprints='[]')
         assert ref not in self.refs
         self.refs.append(ref)
-        comp=self.put('COMPONENT',partId=s.part,x=x,y=y,rotation=angle,isMirror=False,attrs=attrs)
+        # Preserve the active native unit and instance defaults of the CLI placement.
+        a,fields=vendor.split(vendor.placed()[p['lcsc']]['component'].splitlines()[0])
+        assert a['type']=='COMPONENT' and fields['partId']==part
+        fields['attrs'].update(attrs)
+        fields.update(x=x,y=y,rotation=angle,isMirror=False)
+        comp=self.put('COMPONENT',**fields)
         # JLCEDA retains an alphabetic prefix on a numeric instance ID. All
         # other instance IDs use the default I marker. Compare to sch_Netlist.
         prefix=re.fullmatch(r'([a-zA-Z]+)[0-9]+',comp)
@@ -196,27 +138,44 @@ class Sheet(Doc):
         for key,val in [('Device',did),('Symbol',sid),('Footprint',fid),('Unique ID',uid('id:'+ref)),
                         ('Add into BOM','yes'),('Convert to PCB','yes')]:
             self.attr(comp,key,val)
-        for key,v in purchase(p).items():self.attr(comp,key,v)
-        if tag is None:
-            tag=(x+14,y-7,'LEFT_MIDDLE') if angle in [90,270] else (x,y-30,'CENTER_MIDDLE')
         tx,ty,align=tag
         self.attr(comp,'Designator',ref,tx,ty,align,11,INK,True)
         verbose = p['kind'] not in ('C','R') or ref in ('R3','R4','C72')
         position=(tx,ty+14,align,10.5,MUTED)
-        self.attr(comp,'Name',display_source(p),*(() if verbose else position))
+        self.attr(comp,'Name',vendor.attrs(p)['Name'],*(() if verbose else position))
         self.attr(comp,'Assembly Label',p['value'],*(position if verbose else ()))
         pinmap={}
-        for num,(px,py) in s.pads.items():
-            for _ in range(angle//90):
-                px,py=py,-px
+        for num,(px,py,rotation,pinid) in pads.items():
+            px,py=turn(px,py,angle)
             pt=(px+x,py+y)
-            pinmap[num]=pt
-            self.positions[(ref,num)]=(pt,p['pins'][num])
+            net=nets[num]
+            self.positions[(ref,num)]=(pt,net)
+            self.facing[(ref,num)]=(rotation+angle)%360
+            if not net:
+                self.attr(comp+'-'+pinid,'NO_CONNECT','yes')
+            if len(pads)==2 and abs(px)+abs(py)==15:
+                # Thirty-unit capacitors use the same wire grid as forty-unit parts.
+                end=(x+px*4//3,y+py*4//3)
+                self.extensions[net,end]=pt
+                pt=end
+            pinmap[vendor.logical(ref,num)]=pt
         return pinmap
-    def wire(self,net,*paths,label=None):
+    def stubs(self,ref,only=None,length=35):
+        """Connect dense contact rows with outward, readable net labels."""
+        for num,net in vendor.pins(ref).items():
+            if not net or (only is not None and int(num) not in only):continue
+            x,y=self.positions[ref,num][0]
+            direction=self.facing[ref,num]
+            dx,dy=turn(-1,0,direction)
+            xx,yy=x+dx*length,y+dy*length
+            align='RIGHT_MIDDLE' if direction in (0,90) else 'LEFT_MIDDLE'
+            self.wire(net,[(x,y),(xx,yy)],label=(xx+dx*4,yy+dy*4,align),
+                      size=8.25,rotation=90 if dy else 0)
+    def wire(self,net,*paths,label=None,size=10.5,rotation=0):
         assert net
         group=self.put('WIRE')
         for path in paths:
+            path=[self.extensions.get((net,pt),pt) for pt in path]
             for a,b in zip(path,path[1:]):
                 assert a[0]==b[0] or a[1]==b[1],(net,a,b)
                 if a==b: continue
@@ -226,7 +185,7 @@ class Sheet(Doc):
         if label is None:
             self.attr(group,'NET',net)
         else:
-            self.attr(group,'NET',net,*label,10.5,NET,True)
+            self.attr(group,'NET',net,*label,size,NET,True,rotation)
     def flag(self,net,x,y,dx=0,dy=0):
         px,py=x+dx,y+dy
         if dx:
@@ -235,14 +194,10 @@ class Sheet(Doc):
             self.wire(net,[(x,y),(px,py)],label=(px,py+(-2 if dy<0 else 2),
                         'CENTER_BOTTOM' if dy<0 else 'CENTER_TOP'))
     def save(self,folder):
-        from board import footprint_lines
         syms,devs,fps={},{},{}
         for ref in self.refs:
-            p=parts[ref]
-            syms[p['kind']]=symbol(p).lines
-            devs[p['value']]=device(p).lines
-            if p['fp'] not in fps:
-                fps[p['fp']]=footprint_lines(p['fp'])
+            for group,doc in ((syms,vendor.symbol(ref)),(devs,vendor.device(ref)),(fps,vendor.footprint(ref))):
+                group[doc.oid]=doc.lines
         output=[]
         for group in [syms,fps,devs]:
             for lines in group.values(): output.extend(lines)
@@ -250,72 +205,6 @@ class Sheet(Doc):
         folder.mkdir(parents=True,exist_ok=True)
         (folder/(self.name+'.esch2')).write_text('\n'.join(output)+'\n',encoding='utf-8',newline='\n')
 
-
-# U1 keeps the physical pad numbers while grouping rails and alternate functions.
-LEFT=[[5,20,50,67,73],[22,35,71],[30,31,32,34,36,33],[80,4,81,83,75,76],
-      [51,52,70],[74,82,89],[1,2,3,72,77,78,79,84,85,86,87,88],[68,69],[63,64,65,66]]
-RIGHT=[[53,54,55,56,57,58],list(range(37,50)),[59,60,61,62],rgbpins]
-FUNC={37:'PE12 / SDA',38:'PE11 / SCL',39:'PE10 / INT',40:'PE9 / AMP',41:'PE8 / RX2',42:'PE7 / TX2',43:'PE6 / PWM1',
-      48:'PE1 / TX0',49:'PE0 / RX0',53:'PF5 / D2',54:'PF4 / D3',55:'PF3 / CMD',56:'PF2 / CLK',57:'PF1 / D0',58:'PF0 / D1',
-      59:'PC0 / LED',61:'PC2 / RST',62:'PC3 / DISP'}
-for idx,num in enumerate(rgbpins):
-    FUNC[num]='PD%d / '%idx+(['D'+str(i) for i in (*range(2,8),*range(10,16),*range(18,24))]+['CLK','DE','HS','VS'])[idx]
-def soc_side(groups):
-    y=-410
-    rows=[]
-    for g in groups:
-        for k in g:
-            t='BI'
-            if k in [5,20,22,30,31,32,34,35,36,50,67,71,73,80]:t='Power'
-            if k in [74,82,89]:t='Ground'
-            if k in [2,33,41,44,45,46,47,49,51,70,77,78,79,84,85,86,87]:t='IN'
-            if k in [1,3,4,40,42,43,48,52,56,59,61,62,72,75,76,81,83,88]+rgbpins:t='OUT'
-            rows.append((k,y,t,FUNC.get(k)))
-            y+=15
-        y+=20 if groups is LEFT else 40
-    return rows
-
-def symbol(p):
-    s=Symbol(p)
-    code=p['kind']
-    if code=='SOC':
-        s.block(230,860,soc_side(LEFT),soc_side(RIGHT))
-
-    elif code=='BUCK':
-        s.block(110,130,[(4,-40,'Power'),(1,0,'IN'),(2,40,'Ground')],
-                [(3,-40,'OUT'),(5,40,'IN')])
-    elif code=='LDO':
-        s.block(110,130,[(1,-40,'Power'),(3,0,'IN'),(2,40,'Ground')],
-                [(5,-40,'OUT'),(4,40,'Passive')])
-    elif code=='POWER':
-        s.block(90,100,[],[(1,-25),(2,25)])
-    elif code=='SD':
-        s.block(220,340,[(str(n),y) for n,y in [(1,-80),(2,-40),(3,0),(5,40),(7,80),(8,120)]],
-              [(4,-120),(9,-70),(6,-10),(10,25),(11,60),(12,95),(13,130)])
-    elif code=='UART':
-        s.block(130,200,[(2,-30),(3,30)],[(1,60)])
-    elif code=='PANEL':
-        s.block(170,800,[(k,-360+(k-5)*30+(k-5)//8*15) for k in range(5,29)],
-                [(n,-360+40*i) for i,n in enumerate([1,2,3,4,*range(29,43)])])
-    elif code=='TOUCH':
-        s.block(140,310,[(n,y) for n,y in [(6,-90),(5,-30),(1,30),(4,90)]],
-                [(2,-100),(3,-25),(7,45),(8,105)])
-    elif any(m.draw_symbol(s,code) or s.pads for m in modules):
-        pass
-    elif code=='XTAL':
-        s.pin(1,-40,0,27,0,visible=False)
-        s.pin(3,40,0,27,180,visible=False)
-        s.pin(2,-20,40,20,90,visible=False)
-        s.pin(4,20,40,20,90,visible=False)
-        s.poly((-13,-15),(-13,15));s.poly((13,-15),(13,15))
-        s.box(-8,-11,8,11,SYMBOL,1.5)
-        s.poly((-27,20),(27,20),width=1)
-        for xx,yy,k in [(-28,-7,'1'),(28,-7,'3'),(-26,30,'2'),(26,30,'4')]:
-            s.text(xx,yy,k,8.5,RED,a='CENTER_MIDDLE')
-    else:
-        s.standard(code)
-    assert set(p['pins'])==set(s.pads),p['ref']
-    return s
 
 def rail(sheet,refs,x,y,dx,top,bottom,gap=100):
     """Vertical 2-pin row, with split segments at each T."""
@@ -333,27 +222,27 @@ def rail(sheet,refs,x,y,dx,top,bottom,gap=100):
 def core():
     sh=Sheet(1,'桌面电子相框   /   主控与时钟','U1 内置 64 MB DDR    /    供电与去耦见 02    /    启动卡、串口及 I²C 上拉见 03    /    显示 04    /    按键与 RTC 05    /    音频 06    /    背光及 USB 07')
     t,w,p=sh.text,sh.wire,sh.place
-    a=p('U1',365,590,tag=(250,116,'LEFT_MIDDLE'))
-    t(480,130,'QFN88   +   EP',10,MUTED,True,'RIGHT_MIDDLE')
-    for g in ([5,20,50,67,73],[22,35,71],[30,31,32,34,36],[74,82,89]):
-        nodes=[a[str(i)] for i in g]
-        bus=[(200,q[1]) for q in nodes]
-        w(parts['U1']['pins'][str(g[0])],[(70,bus[0][1])]+bus,
-          *[[q,r] for q,r in zip(nodes,bus)],label=(70,bus[0][1]-2,'LEFT_BOTTOM'))
-    for num in [33,80,4,81,83,75,76,51,52,70,1,2,3,88,79,68,69]+sum(RIGHT,[]):
-        net=parts['U1']['pins'][str(num)]
-        if net:sh.flag(net,*a[str(num)],dx=-160 if a[str(num)][0]<365 else 145)
-    t(65,957,'触摸由外部 GT911 处理。',10.5,MUTED)
-    t(65,977,'PA0 至 PA3 预留。',10.5,MUTED)
+    sh.section(35,115,610,'F1C200S    /    QFN88 + EP')
+    p('U1',345,540,tag=(205,179,'LEFT_MIDDLE'))
+    sh.stubs('U1',length=60)
+    t(65,893,'PD0 至 PD17',12,NET,True)
+    t(215,893,'RGB666 数据线，PD18 至 PD21 输出时钟和同步信号。',11,MUTED)
+    t(65,932,'PF0 至 PF5',12,NET,True)
+    t(215,932,'SD0 四位总线。上电前将启动卡插入 J2。',11,MUTED)
+    t(65,971,'PE10 至 PE12',12,NET,True)
+    t(215,971,'连接 GT911 中断、I²C 时钟和数据。片内电阻触控脚悬空。',11,MUTED)
+    t(65,1010,'PE0 / PE1',12,NET,True)
+    t(215,1010,'UART0 调试口，PE7 和 PE8 连接扩展串口 J6。',11,MUTED)
     sh.poly((682,105),(682,1032),color=BORDER,width=.7)
 
     sh.section(720,115,392,'A    24 MHz 主晶振')
     p('Y1',915,220,tag=(915,165,'CENTER_MIDDLE'))
     p('C35',790,275,270);p('C36',1040,275,270)
-    w('XI',[(740,220),(790,220),(875,220)],[(790,220),(790,255)],label=(740,218,'LEFT_BOTTOM'))
-    w('XO',[(955,220),(1040,220),(1090,220)],[(1040,220),(1040,255)],label=(1090,218,'RIGHT_BOTTOM'))
-    w('GND',[(790,295),(790,325),(895,325),(935,325),(1040,325),(1040,295)],
-      [(895,260),(895,325)],[(935,260),(935,325)],label=(915,328,'CENTER_TOP'))
+    w('XI',[(740,230),(790,230),(885,230)],[(790,230),(790,255)],label=(740,228,'LEFT_BOTTOM'))
+    w('XO',[(945,210),(1040,210),(1090,210)],[(1040,210),(1040,255)],label=(1090,208,'RIGHT_BOTTOM'))
+    sh.flag('GND',885,210,dx=-50)
+    sh.flag('GND',945,230,dx=50)
+    w('GND',[(790,295),(790,325),(1040,325),(1040,295)],label=(915,328,'CENTER_TOP'))
     t(720,365,'负载按 CL = 12 pF、杂散约 3 pF 估算，实板复核频偏。',11,MUTED)
 
     sh.section(1150,115,410,'B    上电复位与手动复位')
@@ -426,32 +315,33 @@ def power():
         y=205+310*i
         sh.section(320,y-90,680,('B' if not i else 'D')+'    '+tip)
         sh.section(1050,y-90,510,('C' if not i else 'E')+'    '+linear)
-        p('U'+str(i+2),555,y+40,tag=(500,y-64,'LEFT_MIDDLE'))
+        buck='U'+str(i+2)
+        p(buck,540,y+65,tag=(540,y-25,'CENTER_MIDDLE'))
+        sh.stubs(buck,length=25)
         p('C'+str(i*3+1),390,y+80,270)
         p('C'+str(i*3+2),935,y+80,270)
         p('C'+str(i*3+3),840,y+40,270)
         p('R'+str(i*2+1),740,y+40,270)
         p('R'+str(i*2+2),740,y+130,270)
         p('L'+str(i+1),690,y,tag=(690,y-38,'CENTER_MIDDLE'))
-        w('VIN5V',[(330,y),(390,y),(455,y),(480,y)],[(390,y),(390,y+60)],
-          [(455,y),(455,y+40),(480,y+40)],label=(330,y-2,'LEFT_BOTTOM'))
-        w('SW'+str(i+1),[(630,y),(670,y)],label=(650,y-2,'CENTER_BOTTOM'))
+        w('VIN5V',[(330,y),(390,y),(390,y+60)],label=(330,y-2,'LEFT_BOTTOM'))
+        w('SW'+str(i+1),[(610,y),(670,y)],label=(640,y-2,'CENTER_BOTTOM'))
         w(output,[(710,y),(740,y),(840,y),(935,y),(990,y)],
           [(740,y),(740,y+20)],[(840,y),(840,y+20)],[(935,y),(935,y+60)],label=(990,y-2,'RIGHT_BOTTOM'))
         w('FB'+str(i+1),[(630,y+80),(740,y+80),(740,y+95),(840,y+95),(840,y+60)],
           [(740,y+60),(740,y+80)],[(740,y+95),(740,y+110)],label=(650,y+78,'LEFT_BOTTOM'))
-        w('GND',[(390,y+100),(390,y+165),(455,y+165),(740,y+165),(935,y+165),(935,y+100)],
-          [(480,y+80),(455,y+80),(455,y+165)],[(740,y+150),(740,y+165)],
+        w('GND',[(390,y+100),(390,y+165),(740,y+165),(935,y+165),(935,y+100)],
+          [(740,y+150),(740,y+165)],
           label=(555,y+168,'CENTER_TOP'))
-        p('U'+str(i+4),1295,y+40,tag=(1240,y-64,'LEFT_MIDDLE'))
+        p('U'+str(i+4),1295,y+10,tag=(1240,y-54,'LEFT_MIDDLE'))
         p('C'+str(i*2+7),1120,y+80,270)
         p('C'+str(i*2+8),1460,y+80,270)
-        w('VIN5V',[(1060,y),(1120,y),(1190,y),(1220,y)],[(1120,y),(1120,y+60)],
-          [(1190,y),(1190,y+40),(1220,y+40)],label=(1060,y-2,'LEFT_BOTTOM'))
-        w(ldo,[(1370,y),(1460,y),(1550,y)],[(1460,y),(1460,y+60)],
+        w('VIN5V',[(1060,y),(1120,y),(1190,y),(1245,y)],[(1120,y),(1120,y+60)],
+          [(1190,y),(1190,y+20),(1245,y+20)],label=(1060,y-2,'LEFT_BOTTOM'))
+        w(ldo,[(1345,y),(1460,y),(1550,y)],[(1460,y),(1460,y+60)],
           label=(1550,y-2,'RIGHT_BOTTOM'))
-        w('GND',[(1120,y+100),(1120,y+165),(1190,y+165),(1460,y+165),(1460,y+100)],
-          [(1220,y+80),(1190,y+80),(1190,y+165)],label=(1295,y+168,'CENTER_TOP'))
+        w('GND',[(1120,y+100),(1120,y+165),(1210,y+165),(1460,y+165),(1460,y+100)],
+          [(1245,y+10),(1210,y+10),(1210,y+165)],label=(1295,y+168,'CENTER_TOP'))
     sh.section(35,743,720,'F    数字与模拟去耦   /   U1.5、20、50、67、73、80')
     sh.section(815,743,745,'G    内核与 DDR 去耦   /   U1.22、35、71、30、31、32、34、36')
     rail(sh,['C11','C12','C13','C14','C15'],85,865,95,'V3V20','GND',100)
@@ -466,29 +356,32 @@ def interfaces():
     sh=Sheet(3,'启动卡、调试与公共总线','microSD 存放引导系统、相册和音乐文件。触摸屏与 RTC 共用 I²C0 总线，UART2 扩展口见 05。')
     t,w,p=sh.text,sh.wire,sh.place
     sh.section(35,115,1030,'A    microSD 启动与媒体存储   /   SD0，4 位总线')
-    J=p('J2',725,385,tag=(615,164,'LEFT_MIDDLE'))
-    xs=[545,445,345,245,145]
-    w('V3V20',[(75,185)]+[(x,185) for x in reversed(xs)],
-      *[[(x,185),(x,220)] for x in xs],label=(75,183,'LEFT_BOTTOM'))
+    J=p('J2',750,390,tag=(690,251,'LEFT_MIDDLE'))
+    xs=[525,425,325,225,125]
+    w('V3V20',[(55,185)]+[(x,185) for x in reversed(xs)],
+      *[[(x,185),(x,220)] for x in xs],label=(55,183,'LEFT_BOTTOM'))
     for i,n in enumerate(['1','2','3','7','8']):
-        x=xs[i];y=J[n][1];ref='R'+str(11+i)
+        x=xs[i];y=[295,320,345,445,480][i]
+        ref='R'+str(11+i)
         p(ref,x,240,270)
-        w(parts[ref]['pins']['2'],[(x-80,y),(x,y),J[n]],[(x,260),(x,y)],label=(x-80,y-2,'LEFT_BOTTOM'))
-    p('R10',465,425,tag=(465,398,'CENTER_MIDDLE'))
-    w('SD_CLK0',[(315,425),(445,425)],label=(315,423,'LEFT_BOTTOM'))
-    w('SD_CLK',[(485,425),J['5']],label=(510,423,'LEFT_BOTTOM'))
-    p('C38',895,335,270);p('C39',990,335,270)
-    w('V3V20',[J['4'],(895,265),(990,265),(990,315)],[(895,265),(895,315)],label=(990,263,'RIGHT_BOTTOM'))
-    chain=[(895,J[n][1]) for n in ['6','10','11','12','13']]
-    w('GND',[(895,355)]+chain,[(990,355),(990,375),(895,375)],
-        *[[J[n],pt] for n,pt in zip(['6','10','11','12','13'],chain)],label=(895,517,'LEFT_TOP'))
+        bend=[670,645,620,620,645][i]
+        w(parts[ref]['pins']['2'],[(x-70,y),(x,y),(bend,y),(bend,J[n][1]),J[n]],
+          [(x,260),(x,y)],label=(x-70,y-2,'LEFT_BOTTOM'))
+    p('R10',500,390)
+    w('SD_CLK0',[(350,390),(480,390)],label=(350,388,'LEFT_BOTTOM'))
+    w('SD_CLK',[(520,390),J['5']],label=(530,388,'LEFT_BOTTOM'))
+    sh.stubs('J2',[4,6],length=20)
+    p('C38',895,325,270);p('C39',990,325,270)
+    w('V3V20',[(855,250),(895,250),(990,250),(990,305)],[(895,250),(895,305)],label=(990,248,'RIGHT_BOTTOM'))
+    chain=[(865,J[n][1]) for n in ['13','12','11','10']]
+    w('GND',chain+[(865,460),(895,460),(990,460),(990,345)],[(895,345),(895,460)],
+        *[[J[n],pt] for n,pt in zip(['13','12','11','10'],chain)],label=(865,462,'LEFT_TOP'))
     t(45,564,'SD_CLK0 从 U1.56 引出，R10 靠近主控。CMD 与 DAT[3:0] 各有独立 47 kΩ 上拉。',11.5,MUTED)
     t(45,590,'J2 使用 SH-TF-01A 自弹式卡座，9 脚检测悬空，10 至 13 脚接地。断电后插拔。',11.5,MUTED)
 
     sh.section(1105,115,455,'B    UART0 调试   /   J3')
-    j=p('J3',1365,340,tag=(1300,190,'LEFT_MIDDLE'))
-    sh.flag('UART_TX',*j['2'],dx=-145);sh.flag('UART_RX',*j['3'],dx=-145)
-    sh.flag('GND',*j['1'],dx=90)
+    p('J3',1400,330,tag=(1375,245,'LEFT_MIDDLE'))
+    sh.stubs('J3',length=115)
     t(1115,480,'TX、RX 均以主控为准。',13,INK,True)
     t(1115,510,'J3.1  共地      J3.2  接适配器 RX      J3.3  接适配器 TX',12)
     t(1115,548,'本板 I/O 约 3.200 V，核对适配器电平，不接 5 V 或 RS-232。',11.5,RED)
@@ -519,26 +412,47 @@ def display():
     sh=Sheet(4,'5 英寸显示屏与电容触控','EP5006S-DCT   /   按屏端编号    /    800 × 480    /    RGB666 接 24 位输入    /    GT911 触摸')
     t,w,p=sh.text,sh.wire,sh.place
     sh.section(35,115,765,'A    J4  显示排线   /   40P 上接   /   0.50 mm   /   C19273956')
-    A=p('J4',355,590,tag=(265,155,'LEFT_MIDDLE'))
-    for no,point in A.items():
-        n=int(no);net=parts['J4']['pins'][no]
-        if net:sh.flag(net,*point,dx=-145 if point[0]<355 else 145)
-    for y,tx in [(230,'背光恒流端  ·  07'),(350,'面板电源 3.200 V'),(430,'时钟经 R19'),(470,'PC3 使能'),(590,'DE 模式'),(870,'固定焊脚接地')]:t(633,y,tx,11,MUTED)
-    t(50,1018,'RGB 各低两位接地。J4 上接，J5 下接。元件面开口朝上，左起按屏端编号。',11.5,RED)
-    sh.section(840,115,725,'B    J5  触摸排线   /   6P 下接   /   0.50 mm   /   C19273959')
-    A=p('J5',1115,360,tag=(1040,166,'LEFT_MIDDLE'))
-    for no,point in A.items():
-        net=parts['J5']['pins'][no]
-        if net:sh.flag(net,*point,dx=-140 if point[0]<1115 else 115)
-    p('R21',1410,470,270)
-    sh.flag('V3V20',1410,450,dy=-35)
-    sh.flag('TP_RST_N',1410,490,dy=25)
-    t(1350,240,'3.200 V 供电',12,INK,True)
-    t(1350,281,'PE11  时钟',11.5,MUTED)
-    t(1350,311,'PE12  数据',11.5,MUTED)
-    t(1350,341,'PC2    复位，低有效',11.5,MUTED)
-    t(1350,371,'PE10  选址及中断',11.5,MUTED)
-    t(855,555,'复位时 PE10 拉低选 0x5D，初始化后转中断输入。触摸排线为 CTP50066，下接。',11.5,MUTED)
+    p('J4',265,575,tag=(180,185,'LEFT_MIDDLE'))
+    sh.stubs('J4',length=70)
+    t(400,222,'屏端脚号',13,ACCENT,True)
+    t(530,222,'功能',13,ACCENT,True)
+    for i,(pins,desc) in enumerate([
+        ('1 / 2','背光负极 / 正极，见 07'),
+        ('3 / 4','地 / 面板电源，约 3.200 V'),
+        ('5 至 12','红色，R0 与 R1 接地'),
+        ('13 至 20','绿色，G0 与 G1 接地'),
+        ('21 至 28','蓝色，B0 与 B1 接地'),
+        ('29 / 30','地 / 像素时钟，串联 R19'),
+        ('31','PC3 控制面板使能'),
+        ('32 / 33','行同步 / 场同步'),
+        ('34','数据使能 DE'),
+        ('36','地'),
+        ('35、37 至 40','悬空'),
+    ]):
+        y=273+54*i
+        t(400,y,pins,12,NET,True)
+        t(530,y,desc,11.5,MUTED)
+    t(400,890,'座子固定脚 41、42 均接地。',11.5,MUTED)
+    t(50,981,'J4 上接，座子编号与屏端一致。J5 下接，屏端 1 至 6 对应座子 6 至 1。',11.5,RED)
+    t(50,1012,'通电前确认排线接触面方向与 1 脚位置。',11.5,RED)
+    sh.section(840,115,725,'B    J5  触摸排线   /   6P 下接   /   0.50 mm   /   C5691131')
+    p('J5',1015,330,tag=(925,188,'LEFT_MIDDLE'))
+    sh.stubs('J5',length=50)
+    t(1120,185,'屏端     座子     信号',12,ACCENT,True)
+    for i in range(1,7):
+        n=vendor.libnum('J5',i)
+        t(1128,201+i*40,str(i),12,INK,True)
+        t(1185,201+i*40,n,12,INK,True)
+        t(1230,201+i*40,vendor.pins('J5')[n],11.5,NET,True)
+    p('R21',1430,435,270)
+    sh.flag('V3V20',1430,415,dy=-35)
+    sh.flag('TP_RST_N',1430,455,dy=25)
+    t(1350,196,'3.200 V 供电',12,INK,True)
+    t(1350,237,'PE11  时钟',11.5,MUTED)
+    t(1350,267,'PE12  数据',11.5,MUTED)
+    t(1350,297,'PC2    复位，低有效',11.5,MUTED)
+    t(1350,327,'PE10  选址及中断',11.5,MUTED)
+    t(855,555,'复位时 PE10 拉低选 0x5D，初始化后转中断输入。CTP50066 下接，座 6 接屏 1。',11.5,MUTED)
     sh.section(840,605,725,'C    时钟、使能与近端旁路')
     p('R19',1050,735)
     w('PCLK_SRC',[(875,735),(1030,735)],label=(875,733,'LEFT_BOTTOM'))
@@ -571,7 +485,8 @@ def audit(sheets):
     assert seen==set(parts),(seen^set(parts))
 
 def build(out):
-    sheets=[core(),power(),interfaces(),display()]+[m.page() for m in modules]
+    from sch_peripherals import controls,audio,light
+    sheets=[core(),power(),interfaces(),display(),controls(),audio(),light()]
     channels={ref:'$%d%s%d'%(i,page.channel_tags[ref],j) for i,page in enumerate(sorted(sheets,key=lambda x:x.oid),1) for j,ref in enumerate(page.refs,1)}
     Path(__file__).with_name('channels.json').write_text(json.dumps(channels,indent=1),encoding='utf8')
     audit(sheets)
