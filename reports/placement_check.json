@@ -39,7 +39,7 @@
     "usb_minus": 2.24447,
     "usb_plus": 2.24447,
     "buck1_in": 1.7999,
-    "buck2_in": 1.7999
+    "buck2_in": 1.7499
   },
   "issues": []
 }

@@ -15,14 +15,21 @@ from reportlab.pdfbase.ttfonts import TTFont
 r=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/'reports'
 d=json.loads((r/'ports.json').read_text(encoding='utf8'))
 checks=json.loads((r/'port_check.json').read_text('utf8'))['ports']
-assert d['board']==[112,68], 'Fit sheet requires the 112 x 68 mm board.'
+W,H=d['board']
+assert (W,H)==(99.8,68), 'Fit sheet requires the 99.8 x 68 mm board.'
+left_inset=4.35
+right_inset=120.70-W-left_inset
+assert abs(right_inset-16.55)<.001
+heads=[d['bodies']['HEAD'+str(i)] for i in range(1,5)]
+assert sorted((round((x+u)/2,3),round((y+v)/2,3)) for x,y,u,v in heads)==[(3.5,3.5),(3.5,64.5),(83.5,3.5),(83.5,64.5)]
+assert len(checks)==13 and not json.loads((r/'port_check.json').read_text('utf8'))['issues']
 lcd_left=26.21
 ctp_left=lcd_left+20.50+50.73
 # Count, X from panel left to tail left, tail width and extension past bottom.
 tails={'J4':(40,lcd_left,20.50,48.95),'J5':(6,ctp_left,3.50,50.60)}
 for ref,(_,left,width,_) in tails.items():
     p=next(item for item in d['ports'] if item['ref']==ref)
-    target=left+width/2-(120.70-112)/2
+    target=left+width/2-left_inset
     assert abs(p['mouth'][0]-target)<.001 and p['face']=='N',(ref,p['mouth'],target)
     assert abs(p['mouth'][1]-(67.19 if ref=='J4' else 66.80))<.001 and not checks[ref]['blocked_by']
     assert abs(d['bodies'][ref][1]-(60.95 if ref=='J4' else 61.15))<.001
@@ -95,12 +102,12 @@ for i,(label,disp,touch) in enumerate([
     if i in (0,4):line(58,ty+1.8,106,ty+1.8,grey,.15)
 txt(83,174,'红点标记屏端 1 脚',7.5,red,True,'center')
 X,Y=165,53
-dim(X,44.6,112,'112.00')
-box(X-4.35,Y-3.9,120.7,75.8,grey,None,True)
+dim(X,44.6,W,'99.80')
+box(X-left_inset,Y-3.9,120.7,75.8,grey,None,True)
 for rec in checks.values():
     a,b,A,B=rec['zone_mm']
     box(X+a,Y+68-B,A-a,B-b,grey,green)
-box(X,Y,112,68)
+box(X,Y,W,H)
 for i in range(1,5):
     a,b,A,B=d['bodies']['HEAD'+str(i)]
     u=X+(a+A)/2;v=Y+68-(b+B)/2
@@ -114,7 +121,11 @@ for p in d['ports']:
     box(u,v,w,h,col,'#ffffff')
     cx,cy=u+w/2,v+h/2
     if ref.startswith('SW'):
-        txt(cx-3 if ref!='SW1' else cx,cy+1 if ref!='SW1' else cy+6,ref,6.5,light,True,'right' if ref!='SW1' else 'center')
+        if ref=='SW1':
+            txt(cx,cy+6,ref,6.5,light,True,'center')
+        else:
+            line(X+W+3.5,cy,X+W+5.5,cy,light,.15)
+            txt(X+W+6.4,cy+.85,ref,6.8,light,True)
     elif ref=='RT1':txt(cx,v+9,ref,6.5,light,True,'center')
     else:
         txt(cx,cy+.8,ref,6.5,col,True,'center')
@@ -132,11 +143,17 @@ for p in d['ports']:
             txt(caption,v+h+5,'40P  上接' if n==40 else '6P  下接',7,col,True,'center')
             txt(caption,v+h+9,'屏 1 → J4.1' if n==40 else '屏 1 → J5.6',7.2,red,True,'center')
         if ref=='J7':dot(cx-.5,v-1,.4)
-txt(221,77,'PCB    /    112 × 68',12,ink,True,'center')
-txt(221,83.5,'安装孔  4 × Ø2.70     •     孔距  105 × 61',8,light,False,'center')
-txt(221,89.5,'浅绿为操作预留区，外圈虚线为屏体投影。',7.5,light,False,'center')
-txt(221,96.5,'J5 从左向右为 6、5、4、3、2、1 脚，对应屏端 1 至 6 脚。',8,blue,True,'center')
-txt(221,102,'RST      VCC      GND      INT      SDA      SCL',7.5,blue,True,'center')
+txt(215,77,'PCB    /    99.8 × 68',12,ink,True,'center')
+txt(215,83.5,'安装孔  4 × Ø2.70     ·     孔距  80 × 61',8,light,False,'center')
+txt(215,89.5,'浅绿为操作预留区，外圈虚线为屏体投影。',7.5,light,False,'center')
+txt(215,96.5,'J5 从左向右为 6、5、4、3、2、1 脚，对应屏端 1 至 6 脚。',8,blue,True,'center')
+txt(215,102,'RST      VCC      GND      INT      SDA      SCL',7.5,blue,True,'center')
+dim(X-left_inset,77,left_inset,'')
+line(X-left_inset-3,77,X-left_inset,77,light,.15)
+txt(X-left_inset-4,77.85,'4.35',7,light,True,'right')
+dim(X+W,77,right_inset,'16.55')
+txt(X-left_inset-4,82,'左侧内收',6.4,light,False,'right')
+txt(X+W+right_inset/2,82,'右侧内收',6.4,light,False,'center')
 txt(160,138,'03    折返后的接触面',11,teal,True)
 txt(282,138,'侧视示意    /    非等比例',7.5,light,False,'right')
 for i in range(2):
@@ -153,7 +170,7 @@ for i in range(2):
     level=152.7 if i else 150.7
     line(x0+48,level,x0+55.5,level,red,.65)
     txt(x0+45.75,148,'排线',6.7,col,True,'center')
-for i,t in enumerate(['主板居中，两侧各内收 4.35。排线绕屏幕下沿折回，从图 02 上边向内插入。','J7 从板的下边侧插。1 脚接扬声器正端，2 脚接负端，两脚均不可接地。','实物试装时检查弯曲余量与插拔空间。避开触控芯片、补强片和锁扣。']):
+for i,t in enumerate(['主板距屏左 4.35，距屏右 16.55。排线绕屏幕下沿折回，从图 02 上边插入。','J7 从板的下边侧插。1 脚接扬声器正端，2 脚接负端，两脚均不可接地。','实物试装时检查弯曲余量与插拔空间。避开触控芯片、补强片和锁扣。']):
     txt(160,170.5+i*6.1,t,8,ink if i<2 else red)
 line(14,188,283,188,grey)
 for i in range(51):line(15+i,197,15+i,197-(3 if i%10==0 else 1.8 if i%5==0 else .9),ink,.15)

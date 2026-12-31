@@ -19,12 +19,10 @@
     "pcb": {
       "uuid": "4197183d59e63e6c",
       "components": 134,
-      "state": "failed",
+      "state": "passed",
       "failedItems": 0,
-      "totalCount": 441,
-      "drc": {
-        "No Connection": 441
-      },
+      "totalCount": 0,
+      "drc": {},
       "previews": [
         "board.pdf"
       ]

@@ -7,12 +7,12 @@
   "pad_differences": 0,
   "max_pad_export_rounding_mm": 1e-05,
   "netlist_differences": [],
-  "track_segments": 0,
-  "vias": 0,
-  "pours": 0,
-  "fills": 0,
-  "pcb_unrouted_pads": 441,
-  "pcb_drc_passed": false,
+  "track_segments": 1087,
+  "vias": 358,
+  "pours": 8,
+  "fills": 21,
+  "pcb_unrouted_pads": 0,
+  "pcb_drc_passed": true,
   "pcb_spacing_violations": 0,
   "j5_min_clearance_mm": 0.199871,
   "sch_warnings": 0,
@@ -24,13 +24,22 @@
     "tf_overhang_mm": 0.2,
     "usb_alignment_holes": 2,
     "usb_shield_slots": 4,
-    "hole_head_5_5mm_gap": 3.95,
+    "hole_head_5_5mm_gap": 0.85,
     "usb_overhang_mm": 0.82,
     "closest_nominal_envelopes_mm": [
-      0.5449,
-      "U2",
-      "C1"
+      0.4949,
+      "U3",
+      "C4"
     ],
-    "fpc_exit_zones_clear": true
-  }
+    "fpc_exit_zones_clear": true,
+    "hole_pitch_mm": [
+      80,
+      61
+    ]
+  },
+  "board_mm": [
+    99.8,
+    68
+  ],
+  "pcb_sha256": "5285581f94d4226f65b9f53e3842f946c0c52a051493e36335e2d90c66a64757"
 }
